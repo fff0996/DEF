@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Concept figures for the CNV modules, one drawing per module, in the style of the
+"""SUPERSEDED (2026-11-22): the portal concept figures are now made by
+make_paper_concepts.py from CC BY paper figures. Running this script overwrites
+them with the old self-drawn versions; kept only as a record.
+
+Concept figures for the CNV modules, one drawing per module, in the style of the
 ATAC-seq module concepts (drawing helpers imported from there).
 
 Run: python3 docs/CNV/modules/figures/module_concepts/make_module_concepts.py, then
