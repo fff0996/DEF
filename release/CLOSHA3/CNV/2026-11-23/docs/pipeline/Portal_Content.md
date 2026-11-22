@@ -18,7 +18,7 @@ KOBIC 포탈의 CNV 파이프라인 상세 페이지에 들어갈 국문/영문 
 | Reference | https://doi.org/10.1186/s13059-024-03294-8 |
 | Keyword(태그) | somatic CNV, copy number variation, tumor purity, ploidy, LOH, tumor-only, cancer genomics, WES, WGS |
 | 대분류 / 중분류 | 등록 메모: 포탈 파이프라인 목록에서 가장 가까운 것을 고릅니다(후보: Genomics / Variant analysis). |
-| 대표 이미지 | `docs/CNV/modules/figures/results/cnv_summary_result_3.png` (cnv_summary 위치별 gain·loss 빈도: 예시 10명에서 1q·8q gain, 16q·17p loss가 한눈에 보임. 예제를 돌연변이까지 그린 온코프린트로 바꾸면 `cnv_summary_result_1.png`로 교체) |
+| 대표 이미지 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_3.png` (cnv_summary 위치별 gain·loss 빈도: 예시 10명에서 1q·8q gain, 16q·17p loss가 한눈에 보임. 예제를 돌연변이까지 그린 온코프린트로 바꾸면 `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_1.png`로 교체) |
 
 ## 1. 파이프라인 소개 / Introduction
 
@@ -63,6 +63,7 @@ Across a cohort, gain and loss frequency along the genome, arm-level changes, th
 ## 3. 분석 흐름 / Analysis workflow
 
 그림: `docs/CNV/pipeline/figures/pipeline.png` (원본 `pipeline.svg`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\pipeline\pipeline.png`**
 
 ### 대체 텍스트 (alt)
 - 국문: Somatic CNV 파이프라인 흐름도. BAM에서 FACETS로 순도·배수성·대립유전자별 복제수를, CNVkit으로 정상 기준을 만든 뒤, CNVkit 판정을 FACETS 값으로 보정하고 코호트 요약과 리포트로 이어짐. 짝 정상이 없으면 FACETS 단계는 비고 보정 없이 이어짐.
@@ -71,6 +72,7 @@ Across a cohort, gain and loss frequency along the genome, arm-level changes, th
 ## 4. 분석 개념 / Analysis concept
 
 그림: `docs/CNV/pipeline/figures/concept.png` (원본 `concept.svg`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\pipeline\concept.png`**
 
 ### 국문 (그림 설명)
 **그림. 복제수 변이를 읽는 두 가지 신호.** (A) 종양 유전체의 구간마다 두 대립유전자(진한 회색: 많은 쪽, 노랑: 적은 쪽)의 복제 수가 다르며, "총 복제수/적은 쪽 복제수"로 적습니다(예: 3/1은 한쪽 대립유전자만 늘어난 gain, 2/0은 복제수는 같지만 한쪽 대립유전자를 잃은 copy-neutral LOH). (B) CNVkit은 종양의 read 깊이를 정상 기준과 비교한 복제수 비(log2)를 bin(회색 점)마다 구하고, 같은 수준의 구간(선)으로 나눕니다. 2/1 구간이 0이 되도록 기준점을 맞춥니다. (C) FACETS는 정상에서 이형접합인 SNP의 종양 B-allele 빈도(BAF)를 봅니다. 두 대립유전자가 같으면 0.5에 모이고, 불균형이면 두 띠로 갈라지며, 한쪽 대립유전자가 사라진 구간(분홍 음영, LOH)은 0과 1 쪽으로 벌어집니다. 깊이 비만으로는 2/1과 2/0을 구분할 수 없고 BAF가 있어야 구분됩니다. (D) 두 신호를 함께 맞춰 얻은 순도와 배수성으로 구간마다 정수 복제수와 판정(DEEPDEL, LOSS, NEUTRAL, GAIN, AMP)을 정하고, 적은 쪽 복제수가 0이면 LOH로 표시합니다. 색은 결과 그림의 판정 색과 같습니다. 값은 모식적인 값입니다(종양 순도 0.8, 2/1 구간 기준, 기준 복제수 2, AMP는 기준의 2배 이상). 동형 결실(0/0) 구간의 BAF가 0.5 근처에 흩어지는 것은 섞여 있는 정상 세포의 read만 남기 때문입니다. 짝 정상이 없는 종양 단독 분석은 (B)의 깊이 비로 판정하며, (C)의 BAF, 순도·배수성, LOH는 계산하지 않습니다.

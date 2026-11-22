@@ -15,28 +15,28 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 
 
 ### 결과 그림 업로드 목록 (포탈 "주요 결과 이미지", 18장)
-모두 `docs/CNV/modules/figures/results/` 폴더의 PNG입니다. 원본은 예제 실행(PRJNA1087680, 2026-11-22 CLOSHA)의 각 모듈 출력 폴더 파일이고, 샘플별 그림은 P08_T입니다. 표 그림 2장은 `make_result_tables.py`로 TSV에서 그렸습니다.
+올릴 파일은 모두 `D:\CNV_release_2026-11-23\portal_images\` 아래 모듈 폴더에 있습니다(같은 파일이 저장소 `docs/CNV/modules/figures/` 아래에도 있음). 원본은 예제 실행(PRJNA1087680, 2026-11-22 CLOSHA)의 각 모듈 출력 폴더 파일이고, 샘플별 그림은 P08_T입니다. 표 그림 2장은 `make_result_tables.py`로 TSV에서 그렸습니다.
 
 | 모듈 | 항목 | 올릴 파일 | 원본(모듈 output 기준) |
 |---|---|---|---|
-| cnvkit_reference | 결과 1 | `cnvkit_reference_result_1.png` | `03_qc/normal_qc.tsv (표 그림)` |
-| cnv_facets | 결과 1 | `cnv_facets_result_1.png` | `03_plots/P08_T.allele_specific.png` |
-| cnv_facets | 결과 2 | `cnv_facets_result_2.png` | `03_plots/P08_T.facets_cncf.png` |
-| cnv_facets | 결과 3 | `cnv_facets_result_3.png` | `03_plots/P08_T.baf.png` |
-| cnv_facets | 결과 4 | `cnv_facets_result_4.png` | `04_summary/facets_summary.tsv (표 그림)` |
-| cnvkit_call | 결과 1 | `cnvkit_call_result_1.png` | `04_plots/P08_T.genome_profile.png` |
-| cnvkit_call | 결과 2 | `cnvkit_call_result_2.png` | `04_plots/P08_T.focal_genes.png` |
-| cnvkit_call | 결과 3 | `cnvkit_call_result_3.png` | `04_plots/P08_T.chromosomes.png` |
-| cnvkit_call | 결과 4 | `cnvkit_call_result_4.png` | `04_plots/P08_T.chromosome_diagram.png` |
-| cnvkit_call | 결과 5 | `cnvkit_call_result_5.png` | `04_plots/P08_T.cn_state_hist.png` |
-| cnvkit_call | 결과 6 | `cnvkit_call_result_6.png` | `04_plots/P08_T.qc.png` |
-| cnv_summary | 결과 1 | `cnv_summary_result_1.png` | `03_plots/gene_oncoprint.png` |
-| cnv_summary | 결과 2 | `cnv_summary_result_2.png` | `03_plots/cohort_heatmap.png` |
-| cnv_summary | 결과 3 | `cnv_summary_result_3.png` | `03_plots/frequency.png` |
-| cnv_summary | 결과 4 | `cnv_summary_result_4.png` | `03_plots/arm_heatmap.png` |
-| cnv_summary | 결과 5 | `cnv_summary_result_5.png` | `03_plots/purity_ploidy.png` |
-| cnv_summary | 결과 6 | `cnv_summary_result_6.png` | `03_plots/instability.png` |
-| cnv_summary | 결과 7 | `cnv_summary_result_7.png` | `03_plots/concordance.png` |
+| cnvkit_reference | 결과 1 | `D:\CNV_release_2026-11-23\portal_images\cnvkit_reference\cnvkit_reference_result_1.png` | `03_qc/normal_qc.tsv (표 그림)` |
+| cnv_facets | 결과 1 | `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_1.png` | `03_plots/P08_T.allele_specific.png` |
+| cnv_facets | 결과 2 | `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_2.png` | `03_plots/P08_T.facets_cncf.png` |
+| cnv_facets | 결과 3 | `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_3.png` | `03_plots/P08_T.baf.png` |
+| cnv_facets | 결과 4 | `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_4.png` | `04_summary/facets_summary.tsv (표 그림)` |
+| cnvkit_call | 결과 1 | `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_1.png` | `04_plots/P08_T.genome_profile.png` |
+| cnvkit_call | 결과 2 | `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_2.png` | `04_plots/P08_T.focal_genes.png` |
+| cnvkit_call | 결과 3 | `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_3.png` | `04_plots/P08_T.chromosomes.png` |
+| cnvkit_call | 결과 4 | `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_4.png` | `04_plots/P08_T.chromosome_diagram.png` |
+| cnvkit_call | 결과 5 | `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_5.png` | `04_plots/P08_T.cn_state_hist.png` |
+| cnvkit_call | 결과 6 | `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_6.png` | `04_plots/P08_T.qc.png` |
+| cnv_summary | 결과 1 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_1.png` | `03_plots/gene_oncoprint.png` |
+| cnv_summary | 결과 2 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_2.png` | `03_plots/cohort_heatmap.png` |
+| cnv_summary | 결과 3 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_3.png` | `03_plots/frequency.png` |
+| cnv_summary | 결과 4 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_4.png` | `03_plots/arm_heatmap.png` |
+| cnv_summary | 결과 5 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_5.png` | `03_plots/purity_ploidy.png` |
+| cnv_summary | 결과 6 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_6.png` | `03_plots/instability.png` |
+| cnv_summary | 결과 7 | `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_7.png` | `03_plots/concordance.png` |
 
 ---
 
@@ -160,6 +160,7 @@ P10_T,P10_N,female
 
 ### 분석 개념 이미지
 그림: `docs/CNV/modules/figures/module_concepts/cnvkit_reference_concept.png`
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_reference\cnvkit_reference_concept.png`**
 
 - 레전드(국문): **그림. 정상 시료로 복제수 기준 만들기.** ① 유전체 FASTA에서 N 구간을 뺀 접근 가능 영역을 구하고, 캡처 타깃(targets_bed) 사이 공간을 off-target bin으로 나눕니다. bin은 캡처 키트마다 한 번 만들면 됩니다. seq_method가 wgs이면 유전체 전체를, amplicon이면 타깃만 씁니다. ② 정상 시료 BAM마다 target·off-target bin의 read 수를 셉니다. ③ 정상 시료들의 bin 커버리지를 유전체의 GC·반복 서열 정보와 합쳐 bin마다 기대 깊이와 퍼짐을 담은 reference.cnn을 만들고 cnvkit_call에 넘깁니다. 정상 시료마다 기준 대비 노이즈를 normal_qc.tsv에 적습니다. 정상 시료가 없으면 균일한 flat 기준을 만듭니다. 색은 파일의 역할(입력, 중간, 출력)입니다. Talevich E. et al., PLoS Comput Biol 12, e1004873 (2016), Fig. 1을 수정(CC BY 4.0).
 - 레전드(영문): **Figure. Building a copy-number reference from normal samples.** (1) Accessible regions are taken from the genome FASTA without runs of N, and the space between the capture targets (targets_bed) is divided into off-target bins; the bins are made once per capture kit. With seq_method wgs the whole genome is used, with amplicon the targets only. (2) Reads are counted in the target and off-target bins of each normal BAM. (3) The bin coverages of the normals are combined with the GC and repeat content of the genome into reference.cnn, which holds the expected depth and spread of every bin and goes to cnvkit_call. The noise of each normal against the reference is written to normal_qc.tsv. Without normals a uniform flat reference is built. Colours show the role of each file (input, intermediate, output). Adapted from Talevich E. et al., PLoS Comput Biol 12, e1004873 (2016), Fig. 1 (CC BY 4.0).
@@ -188,7 +189,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 1. 정상 시료 QC 표**
 - 결과 파일: `03_qc/normal_qc.tsv` (이 모듈은 그림을 만들지 않으므로 표를 그림으로 만들었습니다, `make_result_tables.py`)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_reference_result_1.png`** (원본: `cnvkit_reference/output/03_qc/normal_qc.tsv`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_reference\cnvkit_reference_result_1.png`** (원본: `cnvkit_reference/output/03_qc/normal_qc.tsv`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_reference_result_1.png`
 
@@ -315,6 +316,7 @@ P10_T,P10_N,female
 
 ### 분석 개념 이미지
 그림: `docs/CNV/modules/figures/module_concepts/cnv_facets_concept.png`
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_concept.png`**
 
 - 레전드(국문): **그림. 깊이 비와 대립유전자 불균형으로 복제수 상태 맞추기.** snp-pileup이 종양·정상 BAM에서 일반 SNP 위치마다 두 대립유전자의 read를 셉니다. (A) SNP마다 두 신호를 구합니다. 깊이 비(log-ratio)는 총 복제수를, 정상에서 이형접합인 SNP의 대립유전자 불균형(log-odds-ratio, 0에서 위아래로 벌어질수록 불균형)은 두 대립유전자의 차이를 보여 줍니다. 색 선은 두 신호를 함께 나눈 구간입니다. 2/1과 2/0(복제수 중립 LOH)은 깊이 비가 같아 불균형으로만 구별됩니다. (B) 구간을 두 신호의 평면에 놓으면 같은 복제수 상태끼리 모입니다. FACETS는 2/1 수준(dipLogR)을 찾고 순도와 배수성을 적합해 구간마다 총(tcn)·작은 쪽(lcn) 복제수를 정합니다. 라벨은 "총/작은 쪽" 복제수이고, lcn이 0이면 LOH입니다. 값은 모식적인 값입니다(순도 0.8, 배수성 2). Zaccaria S. & Raphael B.J., Nat Commun 11, 4301 (2020), Fig. 1b, d를 수정(CC BY 4.0).
 - 레전드(영문): **Figure. Fitting copy-number states from the depth ratio and allelic imbalance.** snp-pileup counts the reads of both alleles of the tumor and normal BAMs at common SNP sites. (A) Two signals per SNP: the depth ratio (log-ratio) reflects the total copy number, and the allelic imbalance of SNPs heterozygous in the normal (log-odds-ratio; the farther from 0 above and below, the stronger) the difference between the two alleles. Coloured lines are the segments found from both signals together. 2/1 and 2/0 (copy-neutral LOH) have the same depth ratio and differ only in imbalance. (B) Placed on the plane of the two signals, segments of the same copy-number state cluster. FACETS finds the 2/1 level (dipLogR) and fits purity and ploidy to give the total (tcn) and minor (lcn) copy number of every segment. Labels are total/minor copy number; lcn 0 is LOH. Values are schematic (purity 0.8, ploidy 2). Adapted from Zaccaria S. & Raphael B.J., Nat Commun 11, 4301 (2020), Fig. 1b, d (CC BY 4.0).
@@ -351,7 +353,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 1. 대립유전자별 복제수(대표 그림)**
 - 결과 파일: `03_plots/<SampleID>.allele_specific.png` (PDF도 있음)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_1.png`** (원본: `cnv_facets/output/03_plots/P08_T.allele_specific.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_1.png`** (원본: `cnv_facets/output/03_plots/P08_T.allele_specific.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_1.png`
 
@@ -360,7 +362,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 2. FACETS 4단 그림**
 - 결과 파일: `03_plots/<SampleID>.facets_cncf.png` (PDF도 있음)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_2.png`** (원본: `cnv_facets/output/03_plots/P08_T.facets_cncf.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_2.png`** (원본: `cnv_facets/output/03_plots/P08_T.facets_cncf.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_2.png`
 
@@ -369,7 +371,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 3. 이형접합 SNP의 B-allele 빈도**
 - 결과 파일: `03_plots/<SampleID>.baf.png` (PDF도 있음)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_3.png`** (원본: `cnv_facets/output/03_plots/P08_T.baf.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_3.png`** (원본: `cnv_facets/output/03_plots/P08_T.baf.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_3.png`
 
@@ -378,7 +380,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 4. 순도·배수성 요약표**
 - 결과 파일: `04_summary/facets_summary.tsv` (표를 그림으로 만들었습니다, `make_result_tables.py`. SNPs, Segments 열은 생략, Emflags는 "Low purity" 여부만 표시)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_4.png`** (원본: `cnv_facets/output/04_summary/facets_summary.tsv`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_facets\cnv_facets_result_4.png`** (원본: `cnv_facets/output/04_summary/facets_summary.tsv`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_4.png`
 
@@ -509,6 +511,7 @@ P10_T,P10_N,female
 
 ### 분석 개념 이미지
 그림: `docs/CNV/modules/figures/module_concepts/cnvkit_call_concept.png`
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_concept.png`**
 
 - 레전드(국문): **그림. CNVkit 복제수 판정과 FACETS 보정.** ① 종양 BAM의 read 수를 cnvkit_reference가 만든 target·off-target bin마다 셉니다. ② 정상 기준(reference.cnn)으로 나누고 GC, 타깃 크기, 반복 서열 편향을 보정해 bin별 복제수 비(log2, .cnr)를 구합니다. ③ CBS로 같은 수준의 구간으로 나눕니다(.cns). ④ facets_dir가 있고 FACETS 적합이 ok이면 FACETS가 2/1로 본 구간을 0으로 다시 맞추고, 순도로 정수 복제수를 계산합니다(점선, 선택). 구간과 유전자마다 기준 복제수 대비 DEEPDEL, LOSS, NEUTRAL, GAIN, AMP로 판정하며, 아래 색은 결과 그림의 색과 같습니다. 색 테두리는 파일의 역할(입력, 중간, 출력)입니다. Talevich E. et al., PLoS Comput Biol 12, e1004873 (2016), Fig. 1을 수정(CC BY 4.0).
 - 레전드(영문): **Figure. CNVkit copy-number calls with the FACETS correction.** (1) Reads of the tumor BAM are counted in the target and off-target bins made by cnvkit_reference. (2) Dividing by the normal reference (reference.cnn) and correcting GC, target-size and repeat biases gives the copy ratio (log2) per bin (.cnr). (3) CBS splits it into segments of equal level (.cns). (4) With facets_dir and a FACETS fit with status ok, the regions FACETS calls 2/1 are recentred to 0 and purity converts the values to integer copy numbers (dashed, optional). Every segment and gene is called DEEPDEL, LOSS, NEUTRAL, GAIN or AMP relative to the baseline copy number; the colours below match the result plots. Outline colours show the role of each file (input, intermediate, output). Adapted from Talevich E. et al., PLoS Comput Biol 12, e1004873 (2016), Fig. 1 (CC BY 4.0).
@@ -539,7 +542,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 1. 유전체 전체 복제수(대표 그림)**
 - 결과 파일: `04_plots/<SampleID>.genome_profile.png` (PDF도 있음)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_1.png`** (원본: `cnvkit_call/output/04_plots/P08_T.genome_profile.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_1.png`** (원본: `cnvkit_call/output/04_plots/P08_T.genome_profile.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_1.png`
 
@@ -548,7 +551,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 2. 관심 유전자 확대 그림**
 - 결과 파일: `04_plots/<SampleID>.focal_genes.png` (PDF도 있음, genes를 줄 때 그 유전자, 최대 12개)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_2.png`** (원본: `cnvkit_call/output/04_plots/P08_T.focal_genes.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_2.png`** (원본: `cnvkit_call/output/04_plots/P08_T.focal_genes.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_2.png`
 
@@ -557,7 +560,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 3. 염색체별 복제수**
 - 결과 파일: `04_plots/<SampleID>.chromosomes.png` (PDF는 염색체마다 한 쪽)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_3.png`** (원본: `cnvkit_call/output/04_plots/P08_T.chromosomes.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_3.png`** (원본: `cnvkit_call/output/04_plots/P08_T.chromosomes.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_3.png`
 
@@ -566,7 +569,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 4. 염색체 모식도**
 - 결과 파일: `04_plots/<SampleID>.chromosome_diagram.png` (PDF도 있음)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_4.png`** (원본: `cnvkit_call/output/04_plots/P08_T.chromosome_diagram.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_4.png`** (원본: `cnvkit_call/output/04_plots/P08_T.chromosome_diagram.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_4.png`
 
@@ -575,7 +578,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 5. 구간 복제수 분포(적합 확인)**
 - 결과 파일: `04_plots/<SampleID>.cn_state_hist.png` (PDF도 있음, FACETS 보정을 한 샘플)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_5.png`** (원본: `cnvkit_call/output/04_plots/P08_T.cn_state_hist.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_5.png`** (원본: `cnvkit_call/output/04_plots/P08_T.cn_state_hist.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_5.png`
 
@@ -584,7 +587,7 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 
 **결과 6. 품질 확인(QC)**
 - 결과 파일: `04_plots/<SampleID>.qc.png` (PDF도 있음), 수치는 `05_summary/cnvkit_summary.tsv`
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_6.png`** (원본: `cnvkit_call/output/04_plots/P08_T.qc.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnvkit_call\cnvkit_call_result_6.png`** (원본: `cnvkit_call/output/04_plots/P08_T.qc.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_6.png`
 
@@ -709,6 +712,7 @@ P10_T,23,HR+
 
 ### 분석 개념 이미지
 그림: `docs/CNV/modules/figures/module_concepts/cnv_summary_concept.png`
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_concept.png`**
 
 - 레전드(국문): **그림. 코호트 요약의 흐름.** 모든 샘플의 cnvkit_call 판정을 입력으로, FACETS 결과, 샘플 정보(sample_data), 돌연변이(maf)를 선택 입력으로 받습니다. ① 샘플마다 변이 유전체 비율(FGA), LOH 비율·순도·배수성·WGD, CNVkit와 FACETS의 일치도, 염색체 팔 단위 판정을 구합니다. ② 샘플을 모아 유전자 × 샘플 판정 행렬(oncoprint), 유전체 위치별 gain·loss 빈도, 유전체 bin 단위 코호트 heatmap, 샘플 유사도(군집, 샘플 2개 이상)를 그립니다. ③ 모든 그림과 표를 HTML 보고서로 묶고, IGV용 SEG와 GISTIC2 입력 파일을 씁니다. Franch-Expósito S. et al., eLife 9, e50267 (2020), Fig. 1을 수정(CC BY 4.0).
 - 레전드(영문): **Figure. Flow of the cohort summary.** The calls of every sample from cnvkit_call are the input; FACETS results, sample annotations (sample_data) and mutations (maf) are optional. (1) Per sample: fraction of the genome altered (FGA), LOH fraction, purity, ploidy and WGD, agreement between CNVkit and FACETS, and chromosome-arm calls. (2) Across samples: the gene × sample call matrix (oncoprint), gain and loss frequency along the genome, a cohort heatmap of genome bins and sample similarity (clustering, two or more samples). (3) All figures and tables are collected in an HTML report, and SEG files for IGV and GISTIC2 input are written. Adapted from Franch-Expósito S. et al., eLife 9, e50267 (2020), Fig. 1 (CC BY 4.0).
@@ -736,7 +740,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 1. 관심 유전자 판정(oncoprint)**
 - 결과 파일: `03_plots/gene_oncoprint.png` (PDF도 있음), 표 `01_tables/interest_genes.tsv`
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_1.png`** (원본: `cnv_summary/output/03_plots/gene_oncoprint.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_1.png`** (원본: `cnv_summary/output/03_plots/gene_oncoprint.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_1.png`
 
@@ -745,7 +749,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 2. 코호트 복제수 heatmap**
 - 결과 파일: `03_plots/cohort_heatmap.png` (PDF도 있음)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_2.png`** (원본: `cnv_summary/output/03_plots/cohort_heatmap.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_2.png`** (원본: `cnv_summary/output/03_plots/cohort_heatmap.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_2.png`
 
@@ -754,7 +758,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 3. 위치별 gain·loss 빈도**
 - 결과 파일: `03_plots/frequency.png` (PDF도 있음)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_3.png`** (원본: `cnv_summary/output/03_plots/frequency.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_3.png`** (원본: `cnv_summary/output/03_plots/frequency.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_3.png`
 
@@ -763,7 +767,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 4. 염색체 팔 단위 판정**
 - 결과 파일: `03_plots/arm_heatmap.png` (PDF도 있음), 표 `01_tables/arm_calls.tsv`
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_4.png`** (원본: `cnv_summary/output/03_plots/arm_heatmap.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_4.png`** (원본: `cnv_summary/output/03_plots/arm_heatmap.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_4.png`
 
@@ -772,7 +776,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 5. 순도와 배수성**
 - 결과 파일: `03_plots/purity_ploidy.png` (PDF도 있음, facets_dir를 줄 때)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_5.png`** (원본: `cnv_summary/output/03_plots/purity_ploidy.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_5.png`** (원본: `cnv_summary/output/03_plots/purity_ploidy.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_5.png`
 
@@ -781,7 +785,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 6. 유전체 불안정성**
 - 결과 파일: `03_plots/instability.png` (PDF도 있음), 표 `01_tables/instability.tsv`
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_6.png`** (원본: `cnv_summary/output/03_plots/instability.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_6.png`** (원본: `cnv_summary/output/03_plots/instability.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_6.png`
 
@@ -790,7 +794,7 @@ The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-
 
 **결과 7. CNVkit과 FACETS 일치율**
 - 결과 파일: `03_plots/concordance.png` (PDF도 있음, facets_dir를 줄 때)
-- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_7.png`** (원본: `cnv_summary/output/03_plots/concordance.png`)
+- **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\cnv_summary\cnv_summary_result_7.png`** (원본: `cnv_summary/output/03_plots/concordance.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_7.png`
 
