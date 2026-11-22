@@ -13,6 +13,8 @@ KOBIC 포탈의 CNV 파이프라인 상세 페이지에 들어갈 국문/영문 
 | 항목 | 값 |
 |---|---|
 | Pipeline Name | `Somatic_Copy_Number_Variation_Pipeline` |
+| 서브 타이틀(국문) | 체세포 복제수 변이 분석 |
+| 서브 타이틀(영문) | Somatic copy number variation analysis |
 | 구성 모듈 | cnv_facets, cnvkit_reference, cnvkit_call, cnv_summary |
 | Version | 1.0 (CLOSHA 3.0 첫 배포) |
 | Reference | https://doi.org/10.1186/s13059-024-03294-8 |
