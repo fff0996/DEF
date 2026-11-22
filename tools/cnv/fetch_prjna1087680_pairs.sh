@@ -5,6 +5,7 @@
 # adjacent to invasive breast cancer", Cell Reports Medicine 2026, doi:10.1016/j.xcrm.2025.102543 (CC BY 4.0).
 # Capture kit: IDT xGen Exome Research Panel v1.0; the study aligned to GRCh38 with BWA and marked
 # duplicates with Picard.
+# Capture targets on GRCh38: tools/cnv/make_xgen_v1_hg38_bed.py (IDT hg19 BED lifted to hg38; not Agilent).
 #
 # Choice of the 10 pairs (fixed before any CNV result was seen, 2026-11-18): of the 32 patients with both
 # a tumor and a blood run, the 10 with the most tumor sequence (base count). Patients are renamed P01-P10
