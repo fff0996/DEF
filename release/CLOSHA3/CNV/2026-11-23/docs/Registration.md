@@ -8,7 +8,7 @@ CNV 파이프라인은 CLOSHA 3.0에서 처음 공개하므로(2026-11-23) 모�
 
 ## 0. 파이프라인 흐름
 ```
-파이프라인 하나(`Somatic_CNV_Pipeline`)로 종양-정상 쌍과 종양 단독을 모두 처리한다(2026-11-17 합침). 샘플 시트의 NormalID로 갈린다.
+파이프라인 하나(`Somatic_Copy_Number_Variation_Pipeline`)로 종양-정상 쌍과 종양 단독을 모두 처리한다(2026-11-17 합침). 샘플 시트의 NormalID로 갈린다.
   BAM 폴더 ─┬─> [cnv_facets] ──────────── output_dir ─────────┬─> [cnvkit_call] (facets_dir)
             │   (NormalID가 모두 비면 FACETS를 건너뛰고         └─> [cnv_summary] (facets_dir)
             │    빈 요약표만 쓰고 종료 코드 0)

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Public example input for the Somatic_CNV_Pipeline (tumor-normal): whole-exome FASTQ of 10 early-onset
+# Public example input for the Somatic_Copy_Number_Variation_Pipeline (tumor-normal): whole-exome FASTQ of 10 early-onset
 # breast cancer patients, primary tumor (FFPE, ~200x) and matched blood (~100x), from SRA BioProject
 # PRJNA1087680 (open access; ENA mirror, no login). Study: "Mutational landscape of normal breast tissues
 # adjacent to invasive breast cancer", Cell Reports Medicine 2026, doi:10.1016/j.xcrm.2025.102543 (CC BY 4.0).

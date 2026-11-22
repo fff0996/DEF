@@ -1,5 +1,5 @@
 #!/bin/bash
-# Public example input for the Somatic_CNV_Pipeline with mutations in the oncoprint: whole-exome FASTQ of
+# Public example input for the Somatic_Copy_Number_Variation_Pipeline with mutations in the oncoprint: whole-exome FASTQ of
 # 12 cutaneous squamous cell carcinoma (cSCC) tumor-normal pairs from SRA BioProject PRJNA743078 (GEO
 # GSE179296; open access, ENA mirror, no login). Study: Lee CS et al., "Mutant collagen COL11A1 enhances
 # cancerous invasion", Oncogene 2021, PMC8566234 (CC BY). Capture: Agilent SureSelect Human All Exon V5

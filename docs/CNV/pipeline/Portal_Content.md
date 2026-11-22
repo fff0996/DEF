@@ -1,6 +1,6 @@
-# Somatic_CNV_Pipeline 포탈 등록 콘텐츠
+# Somatic_Copy_Number_Variation_Pipeline 포탈 등록 콘텐츠
 
-KOBIC 포탈의 CNV 파이프라인 상세 페이지에 들어갈 국문/영문 원고입니다. 종양-정상 쌍과 종양 단독 분석을 **한 파이프라인**(`Somatic_CNV_Pipeline`)으로 등록합니다(2026-11-17 결정). 샘플 정보 파일의 `NormalID`가 모드를 정합니다: `NormalID`가 있으면 FACETS 순도·배수성 보정까지 하고, 모든 행에서 비어 있으면 cnv_facets가 헤더만 있는 요약표를 쓰고 정상 종료하며 CNVkit은 flat 기준으로 보정 없이 판정합니다. 모듈별 입력·옵션·결과는 `docs/CNV/modules/Registration.md`에 있습니다. 작성 방법은 `docs/CLOSHA_Portal_Guide_v1.md`를 따릅니다.
+KOBIC 포탈의 CNV 파이프라인 상세 페이지에 들어갈 국문/영문 원고입니다. 종양-정상 쌍과 종양 단독 분석을 **한 파이프라인**(`Somatic_Copy_Number_Variation_Pipeline`)으로 등록합니다(2026-11-17 결정). 샘플 정보 파일의 `NormalID`가 모드를 정합니다: `NormalID`가 있으면 FACETS 순도·배수성 보정까지 하고, 모든 행에서 비어 있으면 cnv_facets가 헤더만 있는 요약표를 쓰고 정상 종료하며 CNVkit은 flat 기준으로 보정 없이 판정합니다. 모듈별 입력·옵션·결과는 `docs/CNV/modules/Registration.md`에 있습니다. 작성 방법은 `docs/CLOSHA_Portal_Guide_v1.md`를 따릅니다.
 
 포탈 스타일: 주 폰트 Pretendard, 포인트 폰트 GmarketSans, 주 폰트 컬러 #222222, 보조 #3A3A3A, 포인트 #32549C, 배경 #FFFFFF.
 
@@ -12,7 +12,7 @@ KOBIC 포탈의 CNV 파이프라인 상세 페이지에 들어갈 국문/영문 
 
 | 항목 | 값 |
 |---|---|
-| Pipeline Name | `Somatic_CNV_Pipeline` |
+| Pipeline Name | `Somatic_Copy_Number_Variation_Pipeline` |
 | 구성 모듈 | cnv_facets, cnvkit_reference, cnvkit_call, cnv_summary |
 | Version | 1.0 (CLOSHA 3.0 첫 배포) |
 | Reference | https://doi.org/10.1186/s13059-024-03294-8 |

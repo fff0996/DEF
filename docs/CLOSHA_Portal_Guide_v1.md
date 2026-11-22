@@ -63,7 +63,7 @@ KOBIC 포탈의 파이프라인 페이지와 모듈 등록 화면에 넣을 원�
 
 | 항목 | 쓰는 법 | ATAC-seq 예 |
 |---|---|---|
-| Pipeline Name | 영문, 밑줄 | `ATAC_seq_Pipeline` |
+| Pipeline Name | 영문, 밑줄. **분석 이름은 줄임말 없이 풀어 쓴다**(예: CNV → `Copy_Number_Variation`, 사용자 결정 2026-11-23). 도구·모델 고유 이름(scGPT 등)은 그대로 | `ATAC_seq_Pipeline`, `Somatic_Copy_Number_Variation_Pipeline` |
 | Version | 이전 플랫폼 버전 + 1. 입력 형식이 바뀌면(예: BAM 시작 → FASTQ 시작) 주버전을 올린다 | 1.3 (CLOSHA 2.0의 1.2 다음) |
 | Reference | 파이프라인을 구성할 때 실제로 참고한 자료 하나(DOI 또는 URL) | `https://nbis-workshop-epigenomics.readthedocs.io/en/latest/content/tutorials/atacseq_tutorials.html` |
 | Keyword(태그) | 사용자가 검색할 분석 주제. 도구 이름과 종 이름은 넣지 않는다(도구 이름은 모듈 태그에 있음) | ATAC-seq, chromatin accessibility, open chromatin, epigenomics, peak calling, differential accessibility, motif analysis, TF footprinting |

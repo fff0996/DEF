@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the CLOSHA 3.0 CNV release (Somatic_CNV_Pipeline) of 2026-11-23 from the work files.
+"""Build the CLOSHA 3.0 CNV release (Somatic_Copy_Number_Variation_Pipeline) of 2026-11-23 from the work files.
 
 Public opening of the pipeline: every module is released as 1.0 (user decision 2026-11-23,
 the 2026-11-18 folder was a pre-opening registration). cnvkit_call.1.3.py is released as

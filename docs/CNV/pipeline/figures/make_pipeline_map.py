@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Metro-style schematic of the CLOSHA Somatic_CNV_Pipeline (SVG). One pipeline serves tumor-normal
+"""Metro-style schematic of the CLOSHA Somatic_Copy_Number_Variation_Pipeline (SVG). One pipeline serves tumor-normal
 and tumor-only runs: with no NormalID in sample_data, cnv_facets writes a header-only summary and
 cnvkit_call / cnv_summary run without purity correction (2026-11-17)."""
 # Run: python3 docs/CNV/pipeline/figures/make_pipeline_map.py, then render the PNGs with
@@ -50,4 +50,4 @@ m.outputs(700, yT + 150, ["TSV", "PDF", "PNG"], above=False, gap=30)
 m.outputs(700, yM + 150, ["CNN", "BED", "TSV"], above=False, gap=30)
 m.outputs(1520, yM + 170, ["TSV", "SEG", "PDF", "PNG"], above=False, gap=46, dx=170)
 m.outputs(2150, yM + 170, ["TSV", "SEG", "PDF", "PNG", "HTML"], above=False, gap=46)
-m.save(HERE / "pipeline.svg", W, 1800, "Somatic_CNV_Pipeline", STAGES, 1620)
+m.save(HERE / "pipeline.svg", W, 1800, "Somatic_Copy_Number_Variation_Pipeline", STAGES, 1620)
