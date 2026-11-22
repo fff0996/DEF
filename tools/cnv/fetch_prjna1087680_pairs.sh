@@ -6,6 +6,10 @@
 # Capture kit: IDT xGen Exome Research Panel v1.0; the study aligned to GRCh38 with BWA and marked
 # duplicates with Picard.
 # Capture targets on GRCh38: tools/cnv/make_xgen_v1_hg38_bed.py (IDT hg19 BED lifted to hg38; not Agilent).
+# Genes of interest (genes= of cnvkit_call and cnv_summary): tools/cnv/prjna1087680_genes.txt, 22 breast cancer
+# copy-number genes fixed from the literature before any CNV result (2026-11-22): amplified ERBB2/GRB7, MYC,
+# CCND1, FGFR1/ZNF703, MDM2, PIK3CA, MCL1, PPM1D, CCNE1, EGFR; deleted TP53, MAP2K4, CDH1, PTEN, RB1, CDKN2A,
+# BRCA1, BRCA2, NF1, MAP3K1. All symbols checked in UCSC hg38 refFlat.
 #
 # Choice of the 10 pairs (fixed before any CNV result was seen, 2026-11-18): of the 32 patients with both
 # a tumor and a blood run, the 10 with the most tumor sequence (base count). Patients are renamed P01-P10
