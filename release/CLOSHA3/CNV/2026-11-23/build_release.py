@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the CLOSHA 3.0 CNV release (Somatic_CNV_Pipeline) of 2026-11-23 from the work files.
 
-Second deployment. Only cnvkit_call changes: work file cnvkit_call.1.3.py is released as
-cnvkit_call.1.1.py, with the work version blocks replaced by one release block (changes
-from the deployed 1.0) and its own name replaced. The other three modules stay 1.0 (byte
-copies of the work files, as deployed on 2026-11-18). tools/check_release.py verifies
+Public opening of the pipeline: every module is released as 1.0 (user decision 2026-11-23,
+the 2026-11-18 folder was a pre-opening registration). cnvkit_call.1.3.py is released as
+cnvkit_call.1.0.py with its work version blocks removed and its own name replaced, as the
+other 1.0 scripts carry no version block. The other three are byte copies of the work files. tools/check_release.py verifies
 the scripts. The docs, portal images and pipeline figures are copied as they are.
 
 Run from the repository root:
@@ -24,7 +24,7 @@ OUT = Path(__file__).resolve().parent
 MODULES = [
     ("cnvkit_reference", "cnvkit_reference.1.0.py", "cnvkit_reference.1.0.py", "bx_cnvkit 1.0"),
     ("cnv_facets", "cnv_facets.1.0.R", "cnv_facets.1.0.R", "bx_facets 1.0"),
-    ("cnvkit_call", "cnvkit_call.1.3.py", "cnvkit_call.1.1.py", "bx_cnvkit 1.0"),
+    ("cnvkit_call", "cnvkit_call.1.3.py", "cnvkit_call.1.0.py", "bx_cnvkit 1.0"),
     ("cnv_summary", "cnv_summary.1.0.py", "cnv_summary.1.0.py", "bx_cnvkit 1.0"),
 ]
 
@@ -55,23 +55,7 @@ DOC_FILES = [
 ]
 
 
-RELEASE_BLOCKS = {
-    "cnvkit_call.1.1.py": [
-        "# Version 1.1 (changes from cnvkit_call.1.0.py, CLOSHA 3.0 deployment of 2026-11-18):",
-        "#   Calls: female samples (Sex female, or inferred female) lose chrY before calling; their",
-        "#   chrY bins carry only mismapped reads and 1.0 called them DEEPDEL or AMP, a chrY loss in",
-        "#   almost every sample of the cohort plots. No purity correction when the FACETS fit is",
-        "#   flagged \"Low purity\": such a sample is called like a low_purity one (threshold method,",
-        "#   no recentring) and the Note says so; rescaling by a purity near 0.2-0.3 turned small",
-        "#   biases into whole-chromosome DEEPDEL or AMP calls.",
-        "#   Errors: required commands (cnvkit.py, Rscript for cbs) are checked at the start; a BAM",
-        "#   not found, or found twice, repeats the sample ID on the last stderr line.",
-        "#   Plots: gene labels in one row above the data with leader lines (no stacking, no overlap",
-        "#   with the legend); the y range follows the 1-99 bin percentiles, ignores segments of fewer",
-        "#   than 10 bins and stays within -3.5..4.5 log2.",
-        "#",
-    ],
-}
+RELEASE_BLOCKS = {}  # 1.0 release files carry no version block
 
 
 def release_text(work, release):
@@ -108,7 +92,7 @@ def main():
         else:
             (OUT / release).write_text(release_text(work, release))
         (OUT / release).chmod(0o644)
-        before = "cnvkit_call.1.0.py (2026-11-18)" if module == "cnvkit_call" else "unchanged since 2026-11-18"
+        before = "(new in 3.0)"
         rows.append((module, release, before, f"scripts/CNV/{work}", image))
     with open(OUT / "release.tsv", "w") as fh:
         fh.write("module\trelease_file\tclosha2_file\twork_file\timage\n")  # closha2_file: previous 3.0 release

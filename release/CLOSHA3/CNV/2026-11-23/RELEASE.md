@@ -1,22 +1,22 @@
 # CLOSHA 3.0 CNV 배포 (2026-11-23)
 
-`Somatic_CNV_Pipeline`의 두 번째 배포입니다(포탈 공개일). 첫 배포(`release/CLOSHA3/CNV/2026-11-18/`) 뒤 예제 데이터(PRJNA1087680 조기 발병 HR+ 유방암 종양-혈액 WES 10쌍)를 CLOSHA에서 끝까지 돌리며 찾은 문제를 cnvkit_call에서 고쳤고, 원고와 그림을 이 예제 결과로 바꿨습니다. 이 폴더는 배포 시점의 기록이므로 **배포 후에는 고치지 않습니다.** 다음 배포는 새 날짜 폴더로 만듭니다.
+`Somatic_CNV_Pipeline`의 포탈 공개 배포입니다. **공개 시점이므로 모든 모듈을 1.0으로 냅니다**(사용자 결정, 2026-11-23). 공개 전 등록(`release/CLOSHA3/CNV/2026-11-18/`) 뒤 예제 데이터(PRJNA1087680 조기 발병 HR+ 유방암 종양-혈액 WES 10쌍)를 CLOSHA에서 끝까지 돌리며 찾은 문제를 cnvkit_call에서 고쳤고, 원고와 그림을 이 예제 결과로 바꿨습니다. 이 폴더는 배포 시점의 기록이므로 **배포 후에는 고치지 않습니다.** 다음 배포는 새 날짜 폴더로 만듭니다.
 
 ## 배포 스크립트
 
-cnvkit_call만 1.1로 올립니다. 나머지 셋은 2026-11-18 배포와 같은 1.0입니다.
+네 모듈 모두 1.0입니다. cnvkit_call은 작업 파일 1.3을 버전 블록 없이 1.0 이름으로 냅니다(다른 1.0 스크립트처럼 버전 블록 없음). 나머지 셋은 작업 파일과 같습니다.
 
-| 모듈 | 배포 파일 | 이전 배포 | 작업 파일(내용 출처) | 실행 이미지 | 등록 자원 |
+| 모듈 | 배포 파일 | CLOSHA 2.0 | 작업 파일(내용 출처) | 실행 이미지 | 등록 자원 |
 |---|---|---|---|---|---|
-| cnvkit_reference | `cnvkit_reference.1.0.py` | 그대로 | `scripts/CNV/cnvkit_reference.1.0.py` | bx_cnvkit 1.0 | 4코어, 16GB |
-| cnv_facets | `cnv_facets.1.0.R` | 그대로 | `scripts/CNV/cnv_facets.1.0.R` | bx_facets 1.0 | 4코어, 32GB |
-| **cnvkit_call** | **`cnvkit_call.1.1.py`** | `cnvkit_call.1.0.py` | `scripts/CNV/cnvkit_call.1.3.py` | bx_cnvkit 1.0 | 4코어, 16GB |
-| cnv_summary | `cnv_summary.1.0.py` | 그대로 | `scripts/CNV/cnv_summary.1.0.py` | bx_cnvkit 1.0 | 1코어, 8GB |
+| cnvkit_reference | `cnvkit_reference.1.0.py` | (3.0 신규) | `scripts/CNV/cnvkit_reference.1.0.py` | bx_cnvkit 1.0 | 4코어, 16GB |
+| cnv_facets | `cnv_facets.1.0.R` | (3.0 신규) | `scripts/CNV/cnv_facets.1.0.R` | bx_facets 1.0 | 4코어, 32GB |
+| cnvkit_call | `cnvkit_call.1.0.py` | (3.0 신규) | `scripts/CNV/cnvkit_call.1.3.py` | bx_cnvkit 1.0 | 4코어, 16GB |
+| cnv_summary | `cnv_summary.1.0.py` | (3.0 신규) | `scripts/CNV/cnv_summary.1.0.py` | bx_cnvkit 1.0 | 1코어, 8GB |
 
 - 이미지는 바뀌지 않았습니다. **cnv_facets만 bx_facets 이미지**입니다.
-- 작업 번호와 배포 번호: 작업 1.2(판정·오류 수정)는 CLOSHA에서 한 번 돌렸고, 작업 1.3(그림)이 최종입니다. 배포 파일에는 작업 번호 블록 대신 1.0 대비 변경을 모은 블록 하나를 넣었습니다.
+- 작업 번호와 배포 번호: 작업 1.2(판정·오류 수정)는 CLOSHA에서 한 번 돌렸고, 작업 1.3(그림)이 최종입니다. 작업 번호는 배포 파일에 나타나지 않습니다.
 
-## cnvkit_call 1.1 (1.0 대비)
+## cnvkit_call: 2026-11-18 등록본(작업 1.1) 이후 고친 것 (작업 1.2, 1.3)
 
 - **판정:** 여성 샘플(Sex female 또는 커버리지로 female 추정)은 chrY를 빼고 판정합니다. 1.0은 여성 chrY의 잘못 정렬된 read를 DEEPDEL·AMP로 판정해 코호트 빈도 그림에 chrY 소실이 거의 100%로 나왔습니다.
 - **판정:** FACETS가 "Low purity" 경고를 단 샘플은 순도 보정 없이 CNVkit 기본(threshold) 방식으로 판정하고 Note에 남깁니다. 예제의 순도 0.23 샘플에서 chr19 전체가 DEEPDEL(유전자 665개)로 부풀려졌던 문제입니다.

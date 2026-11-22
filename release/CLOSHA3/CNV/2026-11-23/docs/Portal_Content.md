@@ -9,7 +9,7 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 - 선택(Optional) 입력은 빈 값이 "사용 안 함"입니다. 경로를 넣어 두면 그 경로를 실제로 찾으므로 Value를 비워 둡니다.
 - 스크립트 사용 예제는 포탈에 등록하는 인자를 선택 인자까지 모두 적었습니다(threads는 등록하지 않으므로 뺌). 기본값이 있는 옵션은 기본값으로, 기본값이 빈 선택 인자는 예시 값으로 적었습니다. 예시 값은 사람 GRCh38 WES 기준입니다. 예시 값이 든 선택 인자(access_bed, bam_suffix, sample_data, maf, cytoband 등)는 해당 파일이 없거나 쓰지 않을 때 비워 둡니다. bam_suffix=_marked.bam은 GATK_MarkDuplicates 결과(<이름>_marked.bam)만 고르는 예입니다.
 - 포탈 등록 화면의 기반 이미지 출처(Bootstrap) 칸은 `Apptainer`입니다(작업이 SIF로 실행되므로). 모듈별 "실행 이미지" 절의 DEF Bootstrap(`docker`)은 이미지를 만들 때 쓴 DEF 파일의 값이라 다릅니다. 기반 이미지(From)는 모든 모듈이 Rocky Linux 9.8(`rockylinux/rockylinux:9.8.20260525.0`)입니다.
-- CNV 파이프라인은 CLOSHA 3.0에서 처음 배포합니다(2026-11-18, 모든 모듈 1.0). 2026-11-23 배포에서 cnvkit_call만 1.1로 올렸습니다(여성 chrY 제외, FACETS "Low purity" 경고 샘플은 순도 보정 안 함, 그림 개선). 나머지 모듈은 1.0 그대로입니다.
+- CNV 파이프라인은 CLOSHA 3.0에서 처음 공개하므로(2026-11-23) 모든 모듈의 버전은 1.0입니다.
 - 모든 모듈은 `output_dir/logs/`에 실행 로그(`.log`)와 오류 로그(`.error.log`)를 남기고, 실행할 때마다 `output_dir`에서 `logs/`를 뺀 나머지를 지웁니다.
 - 카테고리: 대분류 = 분석 단계, 중분류 = 구체적 작업이라는 규칙(`docs/CLOSHA_Portal_Guide_v1.md` 5.2)에 따라 모듈의 목적대로 나눴습니다(2026-11-22 결정). cnv_facets와 cnvkit_call은 분절마다 복제수와 LOH를 판정하므로 Calling / CNV_Calling(신규, Peak_Calling 옆)입니다. cnvkit_reference는 판정을 하지 않고 정상 시료로 bin과 기준 커버리지(reference.cnn)를 만드는 준비 단계라 Preprocessing / Reference_Building(신규)입니다. 기존 Normalization은 데이터를 정규화해 넘기는 칸이고(종양 커버리지 정규화는 cnvkit_call 안에서 함), Data_Preparation은 분석 대상 데이터를 다듬는 칸이라 맞지 않습니다. cnv_summary는 새로 판정하지 않고 코호트 통계와 그림·표를 만드는 모듈이라 기존 Statistics_and_Visualization / Genomic_Visualization에 둡니다.
 
@@ -396,16 +396,16 @@ Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 
 |---|---|---|
 | 모듈명 | cnvkit_call | cnvkit_call |
 | 서브 타이틀 | 종양 복제수 분절과 판정 | Tumor copy-number segmentation and calling |
-| 버전 | 1.1 | |
+| 버전 | 1.0 | |
 | 카테고리 대분류 | Calling | Calling |
 | 카테고리 중분류 | CNV_Calling (신규) | CNV_Calling (new) |
 | 태그 | CNV, CNVkit, copy number, segmentation, amplification, deletion | |
 | 레퍼런스 URL | https://cnvkit.readthedocs.io/ | |
 | 컨테이너 이미지 | bx_cnvkit.1.0 | |
-| 실행 스크립트 파일 | cnvkit_call.1.1.py | |
+| 실행 스크립트 파일 | cnvkit_call.1.0.py | |
 | Processor Core | 4코어, 메모리 16GB | 4 cores, 16 GB of memory |
 
-등록 메모: 작업 파일 `scripts/CNV/cnvkit_call.1.3.py`를 배포 번호 1.1로 올립니다(2026-11-23 배포, `release/CLOSHA3/CNV/2026-11-23/cnvkit_call.1.1.py`). 1.0 대비: 여성 샘플 chrY 제외, FACETS "Low purity" 경고 샘플은 순도 보정 없이 판정, 시작할 때 필요한 명령 확인, BAM을 못 찾을 때 마지막 줄에 샘플 ID, 유전자 이름 겹침과 y축 범위 개선.
+등록 메모: 작업 파일 `scripts/CNV/cnvkit_call.1.3.py`를 배포 번호 1.0으로 올립니다(2026-11-23 공개, `release/CLOSHA3/CNV/2026-11-23/cnvkit_call.1.0.py`, 버전 블록 없음). 작업 1.1~1.3에서 고친 것: 염색체 모식도 범례 색, 여성 샘플 chrY 제외, FACETS "Low purity" 경고 샘플은 순도 보정 없이 판정, 시작할 때 필요한 명령 확인, BAM을 못 찾을 때 마지막 줄에 샘플 ID, 유전자 이름 겹침과 y축 범위 개선.
 
 ### 실행 이미지
 이미지: bx_cnvkit 1.0
@@ -519,7 +519,7 @@ P10_T,P10_N,female
 
 ### 스크립트 사용 예제
 ```
-python cnvkit_call.1.1.py \
+python cnvkit_call.1.0.py \
   input_dir=/data/bam \
   sample_data=/data/sample_data.csv \
   reference_dir=/data/cnvkit_reference \

@@ -1,26 +1,13 @@
 #!/usr/bin/env python3
-# Version 1.1 (changes from cnvkit_call.1.0.py, CLOSHA 3.0 deployment of 2026-11-18):
-#   Calls: female samples (Sex female, or inferred female) lose chrY before calling; their
-#   chrY bins carry only mismapped reads and 1.0 called them DEEPDEL or AMP, a chrY loss in
-#   almost every sample of the cohort plots. No purity correction when the FACETS fit is
-#   flagged "Low purity": such a sample is called like a low_purity one (threshold method,
-#   no recentring) and the Note says so; rescaling by a purity near 0.2-0.3 turned small
-#   biases into whole-chromosome DEEPDEL or AMP calls.
-#   Errors: required commands (cnvkit.py, Rscript for cbs) are checked at the start; a BAM
-#   not found, or found twice, repeats the sample ID on the last stderr line.
-#   Plots: gene labels in one row above the data with leader lines (no stacking, no overlap
-#   with the legend); the y range follows the 1-99 bin percentiles, ignores segments of fewer
-#   than 10 bins and stays within -3.5..4.5 log2.
-#
 """CNV module 2: tumor copy-number segments and calls with CNVkit.
 
 Usage:
-    python cnvkit_call.1.1.py input_dir="..." sample_data="..." reference_dir="..." output_dir="..."
+    python cnvkit_call.1.0.py input_dir="..." sample_data="..." reference_dir="..." output_dir="..."
         [facets_dir="..."] [genes="..."] [segment_method="cbs"] [amp_ratio="2"]
         [bam_suffix=""] [threads="auto"]
 
 Example:
-    apptainer exec bx_cnvkit.1.0.sif python cnvkit_call.1.1.py \
+    apptainer exec bx_cnvkit.1.0.sif python cnvkit_call.1.0.py \
         input_dir="/data/bam" \
         sample_data="/data/samples.csv" \
         reference_dir="/out/cnvkit_reference" \
