@@ -13,6 +13,31 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 - 모든 모듈은 `output_dir/logs/`에 실행 로그(`.log`)와 오류 로그(`.error.log`)를 남기고, 실행할 때마다 `output_dir`에서 `logs/`를 뺀 나머지를 지웁니다.
 - 카테고리: 대분류 = 분석 단계, 중분류 = 구체적 작업이라는 규칙(`docs/CLOSHA_Portal_Guide_v1.md` 5.2)에 따라 모듈의 목적대로 나눴습니다(2026-11-22 결정). cnv_facets와 cnvkit_call은 분절마다 복제수와 LOH를 판정하므로 Calling / CNV_Calling(신규, Peak_Calling 옆)입니다. cnvkit_reference는 판정을 하지 않고 정상 시료로 bin과 기준 커버리지(reference.cnn)를 만드는 준비 단계라 Preprocessing / Reference_Building(신규)입니다. 기존 Normalization은 데이터를 정규화해 넘기는 칸이고(종양 커버리지 정규화는 cnvkit_call 안에서 함), Data_Preparation은 분석 대상 데이터를 다듬는 칸이라 맞지 않습니다. cnv_summary는 새로 판정하지 않고 코호트 통계와 그림·표를 만드는 모듈이라 기존 Statistics_and_Visualization / Genomic_Visualization에 둡니다.
 
+
+### 결과 그림 업로드 목록 (포탈 "주요 결과 이미지", 18장)
+모두 `docs/CNV/modules/figures/results/` 폴더의 PNG입니다. 원본은 예제 실행(PRJNA1087680, 2026-11-22 CLOSHA)의 각 모듈 출력 폴더 파일이고, 샘플별 그림은 P08_T입니다. 표 그림 2장은 `make_result_tables.py`로 TSV에서 그렸습니다.
+
+| 모듈 | 항목 | 올릴 파일 | 원본(모듈 output 기준) |
+|---|---|---|---|
+| cnvkit_reference | 결과 1 | `cnvkit_reference_result_1.png` | `03_qc/normal_qc.tsv (표 그림)` |
+| cnv_facets | 결과 1 | `cnv_facets_result_1.png` | `03_plots/P08_T.allele_specific.png` |
+| cnv_facets | 결과 2 | `cnv_facets_result_2.png` | `03_plots/P08_T.facets_cncf.png` |
+| cnv_facets | 결과 3 | `cnv_facets_result_3.png` | `03_plots/P08_T.baf.png` |
+| cnv_facets | 결과 4 | `cnv_facets_result_4.png` | `04_summary/facets_summary.tsv (표 그림)` |
+| cnvkit_call | 결과 1 | `cnvkit_call_result_1.png` | `04_plots/P08_T.genome_profile.png` |
+| cnvkit_call | 결과 2 | `cnvkit_call_result_2.png` | `04_plots/P08_T.focal_genes.png` |
+| cnvkit_call | 결과 3 | `cnvkit_call_result_3.png` | `04_plots/P08_T.chromosomes.png` |
+| cnvkit_call | 결과 4 | `cnvkit_call_result_4.png` | `04_plots/P08_T.chromosome_diagram.png` |
+| cnvkit_call | 결과 5 | `cnvkit_call_result_5.png` | `04_plots/P08_T.cn_state_hist.png` |
+| cnvkit_call | 결과 6 | `cnvkit_call_result_6.png` | `04_plots/P08_T.qc.png` |
+| cnv_summary | 결과 1 | `cnv_summary_result_1.png` | `03_plots/gene_oncoprint.png` |
+| cnv_summary | 결과 2 | `cnv_summary_result_2.png` | `03_plots/cohort_heatmap.png` |
+| cnv_summary | 결과 3 | `cnv_summary_result_3.png` | `03_plots/frequency.png` |
+| cnv_summary | 결과 4 | `cnv_summary_result_4.png` | `03_plots/arm_heatmap.png` |
+| cnv_summary | 결과 5 | `cnv_summary_result_5.png` | `03_plots/purity_ploidy.png` |
+| cnv_summary | 결과 6 | `cnv_summary_result_6.png` | `03_plots/instability.png` |
+| cnv_summary | 결과 7 | `cnv_summary_result_7.png` | `03_plots/concordance.png` |
+
 ---
 
 ## 1. cnvkit_reference
@@ -157,15 +182,18 @@ python cnvkit_reference.1.0.py \
 ```
 
 ### 주요 결과 이미지
-예시 데이터는 SEQC2 기준 세포주 HCC1395(유방암, 종양 WES_IL_T_1)와 HCC1395BL(같은 환자 정상, WES_IL_N_1)의 WES입니다. Codespace 용량 때문에 염색체 6, 13, 17, 18, 21만 잘라 썼고(GRCh38), 타깃은 SureSelect V6+UTR, SNP 위치는 dbSNP b151 common입니다.
+예시 데이터는 PRJNA1087680의 조기 발병 HR+ 유방암 환자 10명(23~49세)의 종양(FFPE)-혈액 WES 쌍입니다(IDT xGen Exome Research Panel v1.0, 각 FASTQ의 앞 2천만 read 쌍). CLOSHA에서 fastp, bwa_mem(Broad GRCh38), SAMtools_sort, GATK_MarkDuplicates로 만든 BAM을 썼고, 타깃은 xGen v1.0 BED를 hg38로 옮긴 것, SNP 위치는 dbSNP b151 common입니다.
+
+The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-onset HR+ breast cancer (age 23-49) from PRJNA1087680 (IDT xGen Exome Research Panel v1.0, first 20 million read pairs of each FASTQ). BAMs were made on CLOSHA with fastp, bwa_mem (Broad GRCh38), SAMtools_sort and GATK_MarkDuplicates; targets are the xGen v1.0 BED lifted to hg38, SNP sites dbSNP b151 common.
 
 **결과 1. 정상 시료 QC 표**
-- 결과 파일: `03_qc/normal_qc.tsv` (이 모듈은 그림을 만들지 않으므로 표를 그림으로 만들었습니다)
+- 결과 파일: `03_qc/normal_qc.tsv` (이 모듈은 그림을 만들지 않으므로 표를 그림으로 만들었습니다, `make_result_tables.py`)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_reference_result_1.png`** (원본: `cnvkit_reference/output/03_qc/normal_qc.tsv`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_reference_result_1.png`
 
-- 레전드(국문): **기준에 넣은 정상 시료의 노이즈.** 정상 시료마다 bin 수(Bins), 기준 대비 bin log2 비의 퍼짐(MAD, IQR, SD)과 상태(Status)를 보여 줍니다. 값이 낮을수록 노이즈가 적고, 정상 시료가 여럿이면 다른 시료보다 크게 높은 시료를 빼는 기준으로 씁니다. 예시 데이터에서는 정상 시료 1개(WES_IL_N_1)로 기준을 만들었고 bin 59,878개, MAD 0.336이었습니다. 타깃 사이의 반타깃 bin은 read가 적어 퍼짐이 커서, 반타깃 bin을 포함한 WES의 MAD는 0.3 안팎이 흔합니다.
-- 레전드(영문): **Noise of the normal samples in the reference.** For each normal: number of bins (Bins), spread of bin log2 ratios against the reference (MAD, IQR, SD), and status. Lower values mean less noise; with several normals, a normal much noisier than the others should be left out. In the example data one normal (WES_IL_N_1) built the reference, with 59,878 bins and a MAD of 0.336. Off-target bins between the targets have few reads and spread widely, so a MAD around 0.3 is common for WES including them.
+- 레전드(국문): **기준에 넣은 정상 시료의 노이즈.** 정상 시료마다 bin 수(Bins), 기준 대비 bin log2 비의 퍼짐(MAD, IQR, SD)과 상태(Status)를 보여 줍니다. 값이 낮을수록 노이즈가 적고, 다른 시료보다 크게 높은 시료는 기준에서 빼는 것이 좋습니다. 예시 데이터에서는 혈액 10개로 기준을 만들었고(target bin 203,388개, off-target bin 39,854개), MAD가 0.24~0.29로 고르게 모여 뺄 시료가 없었습니다. SD가 0.45~1.67로 큰 것은 read가 아주 적은 off-target bin 때문이며(off-target bin의 퍼짐이 target bin의 약 6배), MAD로 비교하는 것이 맞습니다.
+- 레전드(영문): **Noise of the normal samples in the reference.** For each normal: number of bins (Bins), spread of bin log2 ratios against the reference (MAD, IQR, SD), and status. Lower values mean less noise; a normal much noisier than the others is best left out. In the example data the reference was built from 10 blood samples (203,388 target and 39,854 off-target bins); the MAD ranged 0.24-0.29 with no outlier. The large SD (0.45-1.67) comes from off-target bins with very few reads (about six times the spread of target bins), so the MAD is the measure to compare.
 
 ---
 
@@ -313,39 +341,49 @@ Rscript cnv_facets.1.0.R \
 ```
 
 ### 주요 결과 이미지
-예시 데이터는 SEQC2 기준 세포주 HCC1395(유방암, 종양 WES_IL_T_1)와 HCC1395BL(같은 환자 정상, WES_IL_N_1)의 WES입니다. Codespace 용량 때문에 염색체 6, 13, 17, 18, 21만 잘라 썼고(GRCh38), 타깃은 SureSelect V6+UTR, SNP 위치는 dbSNP b151 common입니다.
+예시 데이터는 PRJNA1087680의 조기 발병 HR+ 유방암 환자 10명(23~49세)의 종양(FFPE)-혈액 WES 쌍입니다(IDT xGen Exome Research Panel v1.0, 각 FASTQ의 앞 2천만 read 쌍). CLOSHA에서 fastp, bwa_mem(Broad GRCh38), SAMtools_sort, GATK_MarkDuplicates로 만든 BAM을 썼고, 타깃은 xGen v1.0 BED를 hg38로 옮긴 것, SNP 위치는 dbSNP b151 common입니다.
+
+The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-onset HR+ breast cancer (age 23-49) from PRJNA1087680 (IDT xGen Exome Research Panel v1.0, first 20 million read pairs of each FASTQ). BAMs were made on CLOSHA with fastp, bwa_mem (Broad GRCh38), SAMtools_sort and GATK_MarkDuplicates; targets are the xGen v1.0 BED lifted to hg38, SNP sites dbSNP b151 common.
+
+샘플별 그림은 순도가 가장 높은 P08_T(순도 0.61, 배수성 3.25, WGD)입니다.
+
+Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 3.25, WGD).
 
 **결과 1. 대립유전자별 복제수(대표 그림)**
 - 결과 파일: `03_plots/<SampleID>.allele_specific.png` (PDF도 있음)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_1.png`** (원본: `cnv_facets/output/03_plots/P08_T.allele_specific.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_1.png`
 
-- 레전드(국문): **FACETS로 추정한 구간별 총 복제수와 작은 쪽 복제수.** 검은 선은 총 복제수(Total CN), 주황 선은 작은 쪽 대립유전자 복제수(Minor CN)이고, 분홍 음영은 작은 쪽이 0인 이형접합성 소실(LOH) 구간입니다. 제목에 순도와 배수성이 적힙니다. 염색체는 회색·흰색 띠로 번갈아 구분합니다. 예시 데이터에서는 순도 0.97, 배수성 3.08로 추정되었습니다. 6번 짧은 팔 앞쪽에 복제수 6~9의 증폭, 6번(약 94~106Mb)과 13번(약 52~60Mb)에 복제수 0의 동형 결실, 13번·17번 대부분과 18번 끝에 LOH가 보였습니다. SEQC2 공식 FACETS 결과와 LOH 구간이 98.2% 일치했습니다(길이 기준).
-- 레전드(영문): **Total and minor copy number per segment estimated by FACETS.** Black lines are the total copy number (Total CN), orange lines the minor allele copy number (Minor CN), and pink shading marks loss of heterozygosity (LOH, minor = 0). The title gives purity and ploidy; chromosomes alternate gray and white bands. In the example data purity was 0.97 and ploidy 3.08. The start of 6p is amplified (copy number 6-9), chromosome 6 (about 94-106 Mb) and 13 (about 52-60 Mb) carry homozygous deletions (copy number 0), and most of chromosomes 13 and 17 and the end of 18 show LOH. LOH segments agreed 98.2% (by length) with the official SEQC2 FACETS result.
+- 레전드(국문): **FACETS로 추정한 구간별 총 복제수와 작은 쪽 복제수.** 검은 선은 총 복제수(Total CN), 주황 선은 작은 쪽 대립유전자 복제수(Minor CN)이고, 분홍 음영은 작은 쪽이 0인 이형접합성 소실(LOH) 구간입니다. 제목에 순도와 배수성이 적힙니다. P08_T는 순도 0.61, 배수성 3.25로 전체 유전체 배가(WGD)가 있는 종양입니다. 1번 긴 팔이 7카피(작은 쪽 1)로 늘었고, 6번 전체, 8번 짧은 팔, 9번 짧은 팔, 10번 긴 팔, 11번 긴 팔, 16번 긴 팔, 17번 짧은 팔, 18번 긴 팔이 2카피 LOH(2/0)입니다. 1q gain과 16q·17p 소실은 HR+ 유방암에서 흔한 변화입니다. 위쪽 작은 숫자는 그래프 범위를 넘는 고도 증폭 구간(11q13 CCND1 부근 최대 19카피, 10q26 13카피 등)입니다.
+- 레전드(영문): **Total and minor copy number per segment estimated by FACETS.** Black lines are the total copy number (Total CN), orange lines the minor allele copy number (Minor CN), and pink shading marks loss of heterozygosity (LOH, minor = 0). The title gives purity and ploidy. P08_T has purity 0.61 and ploidy 3.25 with whole-genome doubling (WGD). 1q is at 7 copies (minor 1), and all of chromosome 6, 8p, 9p, 10q, 11q, 16q, 17p and 18q are 2-copy LOH (2/0). 1q gain and 16q and 17p loss are common in HR+ breast cancer. The small numbers at the top mark high-level amplifications beyond the axis (up to 19 copies near CCND1 on 11q13, 13 copies on 10q26).
 
 **결과 2. FACETS 4단 그림**
 - 결과 파일: `03_plots/<SampleID>.facets_cncf.png` (PDF도 있음)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_2.png`** (원본: `cnv_facets/output/03_plots/P08_T.facets_cncf.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_2.png`
 
-- 레전드(국문): **FACETS 기본 그림.** 위에서부터 (1) 종양/정상 깊이 비(log-ratio, 점은 SNP와 가상 SNP, 빨간 선은 구간 값, 보라 선은 2배체 기준(dipLogR), 초록 선은 전체 중앙값), (2) 대립유전자 불균형(log-odds-ratio, 0에서 멀수록 불균형), (3) 정수 복제수(copy number (em), 검정 총 복제수, 빨강 작은 쪽 복제수), (4) 구간별 종양 세포 분율(cf-em)을 색 막대로 나타낸 것입니다. 점 색은 염색체마다 번갈아 바뀝니다. 예시 데이터에서는 13번과 17번에서 log-odds-ratio가 ±4로 크게 벌어져(LOH) 작은 쪽 복제수가 0이고, 18번 앞쪽과 21번은 0 근처(균형)입니다. 6번과 13번의 동형 결실은 log-ratio가 -2 아래로 떨어진 점으로 보입니다.
-- 레전드(영문): **Default FACETS plot.** From the top: (1) tumor/normal depth ratio (log-ratio; points are SNPs and pseudo SNPs, red lines segment values, purple line the diploid level (dipLogR), green line the overall median), (2) allelic imbalance (log-odds-ratio; farther from 0 means more imbalance), (3) integer copy number (copy number (em): black total, red minor), and (4) the cellular fraction per segment (cf-em) as a colour bar. Point colours alternate by chromosome. In the example data the log-odds-ratio of chromosomes 13 and 17 spreads to ±4 (LOH, minor copy number 0), while the start of 18 and chromosome 21 stay near 0 (balanced). The homozygous deletions of chromosomes 6 and 13 show as points below a log-ratio of -2.
+- 레전드(국문): **FACETS 기본 그림.** 위에서부터 (1) 종양/정상 깊이 비(log-ratio, 점은 SNP와 가상 SNP, 빨간 선은 구간 값, 보라 선은 2배체 기준(dipLogR), 초록 선은 전체 중앙값), (2) 대립유전자 불균형(log-odds-ratio, 0에서 멀수록 불균형), (3) 정수 복제수(copy number (em), 검정 총 복제수, 빨강 작은 쪽 복제수), (4) 구간별 종양 세포 분율(cf-em)을 색 막대로 나타낸 것입니다. 점 색은 염색체마다 번갈아 바뀝니다. P08_T는 dipLogR이 -0.47로 전체 중앙값보다 낮아, 2카피 구간이 이 종양에서는 평균보다 적은 쪽임을 보여 줍니다(WGD). 1q, 6번, 16q, 17p, 18q에서 log-odds-ratio가 ±1.3 이상으로 벌어지고(불균형·LOH), 11q13에서 log-ratio가 3 가까이 솟습니다(CCND1 증폭).
+- 레전드(영문): **Default FACETS plot.** From the top: (1) tumor/normal depth ratio (log-ratio; points are SNPs and pseudo SNPs, red lines segment values, purple line the diploid level (dipLogR), green line the overall median), (2) allelic imbalance (log-odds-ratio; farther from 0 means more imbalance), (3) integer copy number (copy number (em): black total, red minor), and (4) the cellular fraction per segment (cf-em) as a colour bar. Point colours alternate by chromosome. In P08_T dipLogR is -0.47, below the overall median: 2-copy regions are on the low side of this tumor (WGD). The log-odds-ratio opens to ±1.3 or more on 1q, chromosome 6, 16q, 17p and 18q (imbalance and LOH), and the log-ratio rises to nearly 3 on 11q13 (CCND1 amplification).
 
 **결과 3. 이형접합 SNP의 B-allele 빈도**
 - 결과 파일: `03_plots/<SampleID>.baf.png` (PDF도 있음)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_3.png`** (원본: `cnv_facets/output/03_plots/P08_T.baf.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_3.png`
 
-- 레전드(국문): **정상에서 이형접합인 SNP의 종양 B-allele 빈도(Tumor BAF).** 점선은 0.5입니다. 두 대립유전자가 같으면 0.5에 모이고, 불균형이면 0.5 위아래 두 띠로 갈라지며, 한쪽 대립유전자를 잃으면(LOH) 0과 1로 벌어집니다. 순도가 낮으면 벌어짐이 작아집니다. 예시 데이터(이형접합 SNP 4,489개)에서는 6번 가운데, 13번, 17번, 18번 끝이 0과 1에 붙어 LOH이고, 13번 앞쪽은 0.3/0.7(불균형 gain), 18번 앞쪽과 21번은 0.5(균형)였습니다. 순도가 0.97로 높아 LOH 띠가 거의 0과 1에 닿습니다.
-- 레전드(영문): **Tumor B-allele frequency (Tumor BAF) of SNPs heterozygous in the normal.** The dashed line is 0.5. Balanced alleles cluster at 0.5, imbalance splits them into two bands around it, and loss of one allele (LOH) moves them to 0 and 1; low purity narrows the split. In the example data (4,489 heterozygous SNPs) the middle of chromosome 6, chromosome 13, 17 and the end of 18 sit at 0 and 1 (LOH), the start of 13 at 0.3/0.7 (unbalanced gain), and the start of 18 and chromosome 21 at 0.5 (balanced). With a purity of 0.97 the LOH bands nearly reach 0 and 1.
+- 레전드(국문): **정상에서 이형접합인 SNP의 종양 B-allele 빈도(Tumor BAF).** 점선은 0.5입니다. 두 대립유전자가 같으면 0.5에 모이고, 불균형이면 0.5 위아래 두 띠로 갈라지며, 한쪽 대립유전자를 잃으면(LOH) 0과 1 쪽으로 벌어집니다. 정상 세포가 섞이면(순도가 낮으면) 벌어짐이 작아집니다. P08_T(이형접합 SNP 8,216개)에서는 1q, 6번, 8p, 9p, 10q, 11q 일부, 16q, 17p, 18q가 0.2/0.8 부근 두 띠로 갈라집니다. 순도가 0.61이라 LOH 구간도 0과 1까지 가지 않고 0.15~0.2/0.8~0.85에 머뭅니다. 2번, 3번처럼 5/2 상태인 구간은 0.4/0.6으로 조금만 벌어집니다.
+- 레전드(영문): **Tumor B-allele frequency (Tumor BAF) of SNPs heterozygous in the normal.** The dashed line is 0.5. Balanced alleles cluster at 0.5, imbalance splits them into two bands around it, and loss of one allele (LOH) moves them towards 0 and 1; admixed normal cells (lower purity) narrow the split. In P08_T (8,216 heterozygous SNPs) 1q, chromosome 6, 8p, 9p, 10q, part of 11q, 16q, 17p and 18q split into bands near 0.2/0.8. With a purity of 0.61 even the LOH regions stay at 0.15-0.2/0.8-0.85 instead of 0 and 1; 5/2 regions such as chromosomes 2 and 3 open only to 0.4/0.6.
 
 **결과 4. 순도·배수성 요약표**
-- 결과 파일: `04_summary/facets_summary.tsv` (표를 그림으로 만들었습니다)
+- 결과 파일: `04_summary/facets_summary.tsv` (표를 그림으로 만들었습니다, `make_result_tables.py`. SNPs, Segments 열은 생략, Emflags는 "Low purity" 여부만 표시)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_facets_result_4.png`** (원본: `cnv_facets/output/04_summary/facets_summary.tsv`)
 
 그림: `docs/CNV/modules/figures/results/cnv_facets_result_4.png`
 
-- 레전드(국문): **샘플별 FACETS 적합 결과.** 상태(Status: ok, low_purity, fit_failed, pileup_failed), 순도(Purity), 배수성(Ploidy), 2배체 기준 log 비(DipLogR), 구간 수, 이형접합 SNP 수(HetSNPs), LOH 비율, 변이 유전체 비율(FGA), 전체 유전체 배가(WGD)를 보여 줍니다. Status가 ok가 아니면 그 샘플은 CNVkit 판정에서 보정되지 않습니다. 예시 데이터에서는 ok, 순도 0.966, 배수성 3.08, LOH 비율 0.55, FGA 0.81, WGD yes였습니다. 논문에 보고된 HCC1395 배수성은 2.85이며, 염색체 5개만 써서 조금 높게 추정되었습니다.
-- 레전드(영문): **FACETS fit per sample.** Status (ok, low_purity, fit_failed, pileup_failed), Purity, Ploidy, the diploid log ratio (DipLogR), segments, heterozygous SNPs (HetSNPs), LOH fraction, fraction of the genome altered (FGA) and whole-genome doubling (WGD). Samples whose status is not ok are not corrected in the CNVkit calls. In the example data: ok, purity 0.966, ploidy 3.08, LOH fraction 0.55, FGA 0.81, WGD yes. The published HCC1395 ploidy is 2.85; using five chromosomes only gives a slightly higher estimate.
+- 레전드(국문): **샘플별 FACETS 적합 결과.** 상태(Status: ok, low_purity, fit_failed, pileup_failed), 순도(Purity), 배수성(Ploidy), 2배체 기준 log 비(DipLogR), 이형접합 SNP 수(HetSNPs), LOH 비율, 변이 유전체 비율(FGA), 전체 유전체 배가(WGD), FACETS 경고(Emflags)를 보여 줍니다. Status가 ok가 아니거나 Emflags에 "Low purity"가 있으면 cnvkit_call은 그 샘플을 순도 보정 없이 판정합니다. 예시 데이터는 FFPE 종양이라 순도가 대부분 0.19~0.32로 낮았습니다. P02_T와 P09_T는 순도를 추정하지 못했고(low_purity), P06_T는 0.19로 기준(min_purity 0.2) 미만, P01_T와 P03_T는 FACETS가 "Low purity" 경고를 달았습니다. 순도가 높은 P08_T(0.61)만 WGD였습니다.
+- 레전드(영문): **FACETS fit per sample.** Status (ok, low_purity, fit_failed, pileup_failed), Purity, Ploidy, the diploid log ratio (DipLogR), heterozygous SNPs (HetSNPs), LOH fraction, fraction of the genome altered (FGA), whole-genome doubling (WGD) and the FACETS flag (Emflags). A sample whose status is not ok, or whose Emflags say "Low purity", is called by cnvkit_call without purity correction. The example tumors are FFPE and mostly of low purity (0.19-0.32). Purity could not be estimated for P02_T and P09_T (low_purity), P06_T is below the min_purity of 0.2 (0.19), and FACETS flagged P01_T and P03_T "Low purity". Only P08_T, the purest (0.61), had WGD.
 
 ---
 
@@ -491,55 +529,67 @@ python cnvkit_call.1.0.py \
 ```
 
 ### 주요 결과 이미지
-예시 데이터는 SEQC2 기준 세포주 HCC1395(유방암, 종양 WES_IL_T_1)와 HCC1395BL(같은 환자 정상, WES_IL_N_1)의 WES입니다. Codespace 용량 때문에 염색체 6, 13, 17, 18, 21만 잘라 썼고(GRCh38), 타깃은 SureSelect V6+UTR, SNP 위치는 dbSNP b151 common입니다.
+예시 데이터는 PRJNA1087680의 조기 발병 HR+ 유방암 환자 10명(23~49세)의 종양(FFPE)-혈액 WES 쌍입니다(IDT xGen Exome Research Panel v1.0, 각 FASTQ의 앞 2천만 read 쌍). CLOSHA에서 fastp, bwa_mem(Broad GRCh38), SAMtools_sort, GATK_MarkDuplicates로 만든 BAM을 썼고, 타깃은 xGen v1.0 BED를 hg38로 옮긴 것, SNP 위치는 dbSNP b151 common입니다.
+
+The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-onset HR+ breast cancer (age 23-49) from PRJNA1087680 (IDT xGen Exome Research Panel v1.0, first 20 million read pairs of each FASTQ). BAMs were made on CLOSHA with fastp, bwa_mem (Broad GRCh38), SAMtools_sort and GATK_MarkDuplicates; targets are the xGen v1.0 BED lifted to hg38, SNP sites dbSNP b151 common.
+
+샘플별 그림은 순도가 가장 높은 P08_T(순도 0.61, 배수성 3.25, WGD)입니다.
+
+Per-sample figures show P08_T, the sample with the highest purity (0.61; ploidy 3.25, WGD).
 
 **결과 1. 유전체 전체 복제수(대표 그림)**
 - 결과 파일: `04_plots/<SampleID>.genome_profile.png` (PDF도 있음)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_1.png`** (원본: `cnvkit_call/output/04_plots/P08_T.genome_profile.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_1.png`
 
-- 레전드(국문): **FACETS로 보정한 CNVkit 유전체 전체 복제수.** 회색 점은 bin별 복제수 비(Copy ratio (log2, centred)), 굵은 선은 구간 값이며 색은 판정(AMP 진빨강, GAIN 주황, NEUTRAL 회색, LOSS 하늘색, DEEPDEL 파랑)입니다. 오른쪽 축은 순도로 환산한 정수 복제수이고, 점선은 기준 복제수(baseline CN, 배수성 2.7 이상이면 4)입니다. 관심 유전자 이름이 위치에 표시되고, 축 아래로 내려가는 동형 결실은 아래 끝에 그립니다. 예시 데이터에서는 FACETS의 2/1 구간으로 재중심화해(기준점 -0.28) 기준 복제수 4로 판정했습니다. 6번 짧은 팔 gain, 6번과 13번 동형 결실(DEEPDEL), 18번 긴 팔 끝의 복제수 1 손실이 보입니다. 배수성 대비 상대 판정이라 복제수 2~3 구간도 LOSS(하늘색)입니다.
-- 레전드(영문): **Genome-wide CNVkit copy number corrected with FACETS.** Gray points are bin copy ratios (Copy ratio (log2, centred)); thick lines are segments coloured by call (AMP dark red, GAIN orange, NEUTRAL gray, LOSS light blue, DEEPDEL blue). The right axis gives the integer copy number from purity, and the dashed line the baseline copy number (4 at a ploidy of 2.7 or more). Genes of interest are labelled at their positions, and homozygous deletions below the axis are drawn at the bottom edge. In the example data the ratios were recentred on the FACETS 2/1 regions (centre -0.28) and called against a baseline of 4: a 6p gain, homozygous deletions (DEEPDEL) on chromosomes 6 and 13, and a copy-number-1 loss at the end of 18q. Calls are relative to ploidy, so segments of copy number 2-3 are LOSS (light blue).
+- 레전드(국문): **FACETS로 보정한 CNVkit 유전체 전체 복제수.** 회색 점은 bin별 복제수 비(Copy ratio (log2, centred)), 굵은 선은 구간 값이며 색은 판정(AMP 진빨강, GAIN 주황, NEUTRAL 회색, LOSS 하늘색, DEEPDEL 파랑)입니다. 오른쪽 축은 순도로 환산한 정수 복제수, 점선은 기준 복제수(baseline CN, 배수성 2.7 이상이면 4)이고, 관심 유전자 이름은 위쪽 줄에 놓고 가는 선으로 위치를 잇습니다. 축을 넘는 점은 위아래 끝에 삼각형으로 그립니다. P08_T는 FACETS의 2/1 구간으로 재중심화하고(기준점 -0.20) 순도 0.61로 환산해, 배수성 3.25에 맞춰 기준 복제수 4로 판정했습니다. 그래서 복제수 2~3인 넓은 구간이 LOSS(하늘색)이고, 1q(MCL1)는 GAIN, 11q13의 CCND1은 복제수 10의 AMP, 10번의 PTEN은 좁은 동형 결실(DEEPDEL)입니다.
+- 레전드(영문): **Genome-wide CNVkit copy number corrected with FACETS.** Gray points are bin copy ratios (Copy ratio (log2, centred)); thick lines are segments coloured by call (AMP dark red, GAIN orange, NEUTRAL gray, LOSS light blue, DEEPDEL blue). The right axis gives the integer copy number from purity, the dashed line the baseline copy number (4 at a ploidy of 2.7 or more), and genes of interest are labelled in a row at the top, joined to their positions by thin lines. Points beyond the axis are drawn as triangles at the edges. P08_T was recentred on the FACETS 2/1 regions (centre -0.20), converted with purity 0.61, and called against a baseline of 4 for its ploidy of 3.25. Wide regions of copy number 2-3 are therefore LOSS (light blue), 1q (MCL1) is GAIN, CCND1 on 11q13 is AMP at copy number 10, and PTEN on chromosome 10 is a narrow homozygous deletion (DEEPDEL).
 
 **결과 2. 관심 유전자 확대 그림**
-- 결과 파일: `04_plots/<SampleID>.focal_genes.png` (PDF도 있음, genes를 줄 때 그 유전자)
+- 결과 파일: `04_plots/<SampleID>.focal_genes.png` (PDF도 있음, genes를 줄 때 그 유전자, 최대 12개)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_2.png`** (원본: `cnvkit_call/output/04_plots/P08_T.focal_genes.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_2.png`
 
-- 레전드(국문): **관심 유전자 주변 ±2Mb 확대.** 패널마다 유전자 이름, 염색체, 복제수(CN), 판정과 LOH 여부를 제목에 적고, 유전자 위치를 노란 음영으로 표시합니다. x축은 Mb, y축은 log2 복제수 비이고, 점선은 기준 복제수입니다. 예시 데이터(관심 유전자 11개)에서는 TP53 CN 3 LOSS·LOH, ERBB2·BRCA1·NF1 CN 2 LOSS·LOH, ESR1 CN 3 LOSS·LOH, BRCA2·CCND3 CN 5 GAIN, RB1·SMAD4 CN 4 NEUTRAL, RUNX1 CN 2 LOSS였습니다. 고른 염색체에 없는 MYC는 경고로 알리고 그리지 않았습니다. TP53 LOH(3/0)는 SEQC2 공식 결과와 같습니다.
-- 레전드(영문): **Zoom of ±2 Mb around genes of interest.** Each panel title gives the gene, chromosome, copy number (CN), call and LOH; the gene is shaded yellow. The x axis is Mb, the y axis the log2 copy ratio, and the dashed line the baseline copy number. In the example data (11 genes of interest): TP53 CN 3 LOSS with LOH, ERBB2, BRCA1 and NF1 CN 2 LOSS with LOH, ESR1 CN 3 LOSS with LOH, BRCA2 and CCND3 CN 5 GAIN, RB1 and SMAD4 CN 4 NEUTRAL, and RUNX1 CN 2 LOSS. MYC, outside the selected chromosomes, was reported as a warning and not drawn. The TP53 LOH (3/0) matches the official SEQC2 result.
+- 레전드(국문): **관심 유전자 주변 ±2Mb 확대.** 패널마다 유전자 이름, 염색체, 복제수(CN), 판정과 LOH 여부를 제목에 적고, 유전자 위치를 노란 음영으로 표시합니다. x축은 Mb, y축은 log2 복제수 비이고, 점선은 기준 복제수입니다. 관심 유전자가 12개보다 많으면 앞의 12개를 그립니다(예시 데이터는 22개 중 유전체 순서로 12개). P08_T에서는 CCND1이 복제수 10의 AMP로 주변 bin이 log2 2 이상으로 솟고, PTEN은 유전자 위에서만 떨어지는 좁은 DEEPDEL(복제수 0), MCL1은 1q 전체와 함께 복제수 6의 GAIN, CDKN2A는 복제수 2의 LOSS와 LOH였습니다.
+- 레전드(영문): **Zoom of ±2 Mb around genes of interest.** Each panel title gives the gene, chromosome, copy number (CN), call and LOH; the gene is shaded yellow. The x axis is Mb, the y axis the log2 copy ratio, and the dashed line the baseline copy number. With more than 12 genes of interest the first 12 are drawn (example data: 12 of 22, in genome order). In P08_T the bins around CCND1 rise above log2 2 (AMP at copy number 10), PTEN drops only over the gene (narrow DEEPDEL, copy number 0), MCL1 is GAIN at copy number 6 together with all of 1q, and CDKN2A is LOSS at copy number 2 with LOH.
 
 **결과 3. 염색체별 복제수**
 - 결과 파일: `04_plots/<SampleID>.chromosomes.png` (PDF는 염색체마다 한 쪽)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_3.png`** (원본: `cnvkit_call/output/04_plots/P08_T.chromosomes.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_3.png`
 
-- 레전드(국문): **염색체마다 확대한 복제수 비.** 염색체별 패널의 x축은 Mb, y축은 log2 복제수 비이며, 점과 구간 색은 유전체 전체 그림과 같습니다. PNG는 한 장에 모든 염색체를 모은 것이고, PDF는 염색체마다 한 쪽입니다. 예시 데이터에서는 6번의 여러 단계 gain과 동형 결실, 13번 가운데(약 52~60Mb) 동형 결실, 18번 긴 팔의 단계적 손실이 뚜렷합니다.
-- 레전드(영문): **Copy ratio zoomed per chromosome.** In each chromosome panel the x axis is Mb and the y axis the log2 copy ratio; point and segment colours are as in the genome-wide plot. The PNG gathers all chromosomes on one page, and the PDF has one page per chromosome. In the example data the stepwise gains and homozygous deletions of chromosome 6, the homozygous deletion in the middle of 13 (about 52-60 Mb), and the stepwise loss along 18q are clear.
+- 레전드(국문): **염색체마다 확대한 복제수 비.** 염색체별 패널의 x축은 Mb, y축은 log2 복제수 비이며, 점과 구간 색은 유전체 전체 그림과 같습니다. PNG는 한 장에 모든 염색체를 모은 것이고, PDF는 염색체마다 한 쪽이며 관심 유전자 이름이 함께 적힙니다. P08_T에서는 1q의 GAIN, 11번의 여러 단계 증폭(CCND1 부근), 10번 끝의 짧은 증폭, 16q와 17p의 낮은 구간이 염색체 단위로 뚜렷합니다.
+- 레전드(영문): **Copy ratio zoomed per chromosome.** Each panel has Mb on the x axis and the log2 copy ratio on the y axis, with the colours of the genome-wide plot. The PNG collects all chromosomes on one page; the PDF has one page per chromosome with the genes of interest labelled. In P08_T the 1q gain, the stepwise amplification on chromosome 11 (around CCND1), a short amplification at the end of chromosome 10, and the low segments of 16q and 17p stand out chromosome by chromosome.
 
 **결과 4. 염색체 모식도**
 - 결과 파일: `04_plots/<SampleID>.chromosome_diagram.png` (PDF도 있음)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_4.png`** (원본: `cnvkit_call/output/04_plots/P08_T.chromosome_diagram.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_4.png`
 
-- 레전드(국문): **염색체 위 판정 구간.** 막대 하나가 염색체 하나이고(x축 Position (Mb)), 구간을 판정 색(AMP, GAIN, LOSS, DEEPDEL)으로 칠합니다. 중립(NEUTRAL) 구간은 연한 회색으로 칠합니다. 한눈에 어느 염색체가 얼마나 변했는지 봅니다. 예시 데이터에서는 6번 짧은 팔의 gain과 작은 AMP, 6번·13번의 DEEPDEL, 17번과 21번 대부분의 LOSS(기준 복제수 4 대비)가 보입니다.
-- 레전드(영문): **Called segments on the chromosomes.** Each bar is a chromosome (x axis Position (Mb)), painted with the call colours (AMP, GAIN, LOSS, DEEPDEL); neutral (NEUTRAL) segments are light gray. It shows at a glance how much of each chromosome changed. In the example data the 6p gain with a small AMP, the DEEPDEL regions of chromosomes 6 and 13, and LOSS (against a baseline of 4) over most of 17 and 21 stand out.
+- 레전드(국문): **염색체마다 판정을 색 막대로 나타낸 모식도.** 막대 길이는 염색체 길이(Mb)이고, 판정이 NEUTRAL이 아닌 구간만 색으로 칠합니다(AMP 진빨강, GAIN 주황, LOSS 하늘색, DEEPDEL 파랑, NEUTRAL 연회색). P08_T는 기준 복제수가 4라서 대부분의 염색체가 LOSS로 칠해지고, 1q가 GAIN, 10번 끝과 11q13, 20번 앞쪽이 AMP, 1p와 10번(PTEN)에 짧은 DEEPDEL이 있습니다.
+- 레전드(영문): **Diagram of the calls along each chromosome.** Bar length is the chromosome length (Mb), and only segments whose call is not NEUTRAL are coloured (AMP dark red, GAIN orange, LOSS light blue, DEEPDEL blue, NEUTRAL light gray). With a baseline of 4, most chromosomes of P08_T are LOSS; 1q is GAIN, the end of chromosome 10, 11q13 and the start of chromosome 20 are AMP, and 1p and chromosome 10 (PTEN) carry short DEEPDEL segments.
 
 **결과 5. 구간 복제수 분포(적합 확인)**
-- 결과 파일: `04_plots/<SampleID>.cn_state_hist.png` (PDF도 있음)
+- 결과 파일: `04_plots/<SampleID>.cn_state_hist.png` (PDF도 있음, FACETS 보정을 한 샘플)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_5.png`** (원본: `cnvkit_call/output/04_plots/P08_T.cn_state_hist.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_5.png`
 
-- 레전드(국문): **구간 log2 값의 길이 가중 분포.** x축은 구간 복제수 비(Segment copy ratio (log2, centred)), y축은 그 값을 가진 유전체 길이(Mb)입니다. 주황 점선은 순도·배수성으로 기대되는 정수 복제수(0, 1, 2, …)의 위치입니다. 막대가 점선에 모이면 순도와 기준점이 잘 맞은 것이고, 점선 사이에 넓게 퍼지면 순도·배수성이 맞지 않거나 하위 클론이 있다는 뜻입니다. 예시 데이터에서는 막대가 복제수 1, 2, 4, 5 근처에 모이고, 동형 결실(0) 구간은 점선보다 조금 왼쪽(-5.2)에 있습니다. 2와 3 사이에도 막대가 있어, 일부 구간은 정수 복제수에서 조금 벗어납니다.
-- 레전드(영문): **Length-weighted distribution of segment log2 values.** The x axis is the segment copy ratio (Segment copy ratio (log2, centred)), the y axis the genome length (Mb) at that value. Orange dashed lines mark the integer copy numbers (0, 1, 2, ...) expected from purity and ploidy. Bars gathered on the lines mean purity and centre fit well; bars spread between lines point to a poor fit or subclones. In the example data the bars gather near copy numbers 1, 2, 4 and 5, and the homozygous deletions (0) sit slightly left of their line (-5.2); bars between 2 and 3 show some segments off the integer levels.
+- 레전드(국문): **구간 log2 값의 분포와 기대 정수 복제수.** 막대는 구간 log2 값을 유전체 길이(Mb)로 센 것이고, 주황 점선은 순도로 계산한 정수 복제수 0~8의 기대 위치입니다. 막대가 점선에 모이면 순도·배수성 적합이 잘 맞은 것입니다. P08_T에서는 막대가 복제수 2와 3 사이, 3 근처에 몰리고 1q가 6에 따로 모입니다. 막대가 점선 사이에 걸치는 것은 CNVkit이 정수로 바꿀 때 배수성 2를 가정하기 때문으로, WGD 종양에서는 FACETS 정수 복제수(결과 1의 오른쪽 축이 아니라 cnv_facets 결과)를 함께 보는 것이 좋습니다.
+- 레전드(영문): **Distribution of segment log2 values and the expected integer copy numbers.** Bars count segment log2 values by genome length (Mb); orange dashed lines are the positions expected from purity for copy numbers 0-8. Bars on the lines mean a good purity and ploidy fit. In P08_T the bars gather between copy numbers 2 and 3 and near 3, with 1q apart at 6. Bars between the lines arise because CNVkit assumes a ploidy of 2 when converting to integers; for WGD tumors read the FACETS integer copy numbers (cnv_facets results) as well.
 
 **결과 6. 품질 확인(QC)**
 - 결과 파일: `04_plots/<SampleID>.qc.png` (PDF도 있음), 수치는 `05_summary/cnvkit_summary.tsv`
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_6.png`** (원본: `cnvkit_call/output/04_plots/P08_T.qc.png`)
 
 그림: `docs/CNV/modules/figures/results/cnvkit_call_result_6.png`
 
-- 레전드(국문): **커버리지, GC 편향, 노이즈.** 왼쪽(Coverage)은 bin read 깊이(log10) 분포로 타깃 bin(회색)과 반타깃 bin(하늘색)을 나눠 그립니다. 가운데(GC bias after correction)는 bin GC 비율에 따른 log2 값으로, 주황 중앙값 선이 평평하면 GC 보정이 잘 된 것입니다. 오른쪽(Noise)은 bin log2와 구간 log2의 차이 분포이며 제목의 MAD가 노이즈 지표입니다(±2에서 자름). 예시 데이터에서는 타깃 bin이 반타깃보다 약 100배 깊고, GC 보정 후 중앙값 선이 거의 평평하며, MAD는 0.342였습니다.
-- 레전드(영문): **Coverage, GC bias and noise.** Left (Coverage): bin read depth (log10), split into target bins (gray) and off-target bins (light blue). Middle (GC bias after correction): log2 against bin GC fraction; a flat orange median line means GC correction worked. Right (Noise): bin log2 minus segment log2 (clipped at ±2), with the MAD in the title as the noise measure. In the example data target bins are about 100 times deeper than off-target bins, the median line is nearly flat after GC correction, and the MAD is 0.342.
+- 레전드(국문): **샘플 품질 확인.** 왼쪽은 target bin(회색)과 off-target bin(하늘색)의 read 깊이 분포(log10), 가운데는 GC 보정 뒤 bin GC 비율에 따른 log2 값(주황 선은 중앙값), 오른쪽은 bin log2와 구간 값의 차이 분포와 그 MAD(노이즈)입니다. P08_T는 target bin이 off-target bin보다 약 1,000배 깊고, GC 보정 뒤 중앙값 선이 거의 평평하며, MAD는 0.359입니다. 예시 데이터는 FFPE 종양이라 MAD가 0.36~0.40으로 세포주보다 높습니다.
+- 레전드(영문): **Sample quality control.** Left: read depth (log10) of target (gray) and off-target (light blue) bins; middle: log2 values by bin GC fraction after GC correction (orange line: median); right: distribution of bin log2 minus segment log2 and its MAD (noise). In P08_T target bins are about 1,000 times deeper than off-target bins, the median line is nearly flat after GC correction, and the MAD is 0.359. The example tumors are FFPE, so the MAD (0.36-0.40) is higher than in cell lines.
 
 ---
 
@@ -680,60 +730,69 @@ python cnv_summary.1.0.py \
 ```
 
 ### 주요 결과 이미지
-예시 데이터는 SEQC2 기준 세포주 HCC1395(유방암, 종양 WES_IL_T_1)와 HCC1395BL(같은 환자 정상, WES_IL_N_1)의 WES입니다. Codespace 용량 때문에 염색체 6, 13, 17, 18, 21만 잘라 썼고(GRCh38), 타깃은 SureSelect V6+UTR, SNP 위치는 dbSNP b151 common입니다. 샘플이 하나라서 코호트 그림은 그 샘플 하나만 보여 줍니다.
+예시 데이터는 PRJNA1087680의 조기 발병 HR+ 유방암 환자 10명(23~49세)의 종양(FFPE)-혈액 WES 쌍입니다(IDT xGen Exome Research Panel v1.0, 각 FASTQ의 앞 2천만 read 쌍). CLOSHA에서 fastp, bwa_mem(Broad GRCh38), SAMtools_sort, GATK_MarkDuplicates로 만든 BAM을 썼고, 타깃은 xGen v1.0 BED를 hg38로 옮긴 것, SNP 위치는 dbSNP b151 common입니다.
+
+The example data are tumor (FFPE) and blood WES pairs of 10 patients with early-onset HR+ breast cancer (age 23-49) from PRJNA1087680 (IDT xGen Exome Research Panel v1.0, first 20 million read pairs of each FASTQ). BAMs were made on CLOSHA with fastp, bwa_mem (Broad GRCh38), SAMtools_sort and GATK_MarkDuplicates; targets are the xGen v1.0 BED lifted to hg38, SNP sites dbSNP b151 common.
 
 **결과 1. 관심 유전자 판정(oncoprint)**
 - 결과 파일: `03_plots/gene_oncoprint.png` (PDF도 있음), 표 `01_tables/interest_genes.tsv`
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_1.png`** (원본: `cnv_summary/output/03_plots/gene_oncoprint.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_1.png`
 
-- 레전드(국문): **관심 유전자 × 샘플 판정 행렬(oncoprint).** 칸 색은 판정(AMP, GAIN, LOSS, DEEPDEL, 회색은 변화 없음)이고, 분홍 점은 FACETS LOH입니다. 유전자는 변한 샘플이 많은 순서이고 왼쪽 %는 변한 샘플 비율, 오른쪽 막대는 판정별 샘플 수, 위쪽 막대는 샘플마다 변한 유전자 수입니다. 샘플은 변화 패턴 순으로 정렬하고, 아래 주석 줄은 FACETS 순도·배수성·WGD와 sample_data의 열입니다. maf를 주면 칸 안의 막대가 돌연변이(초록 Missense, 검정 Truncating, 갈색 In-frame, 보라 여러 종류)입니다. genes를 비우면 코호트에서 자주 변한 유전자 top_genes개를 보여 줍니다. 예시 데이터에서는 TP53, ERBB2, BRCA1, NF1, ESR1이 LOSS·LOH, RUNX1이 LOSS, BRCA2와 CCND3가 GAIN, RB1과 SMAD4가 중립이었습니다.
-- 레전드(영문): **Gene-of-interest × sample call matrix (oncoprint).** Cell colours are calls (AMP, GAIN, LOSS, DEEPDEL; gray no change), and pink dots mark FACETS LOH. Genes are ordered by the number of altered samples, with the percentage on the left, counts per call on the right and altered genes per sample on top; samples are sorted by their alteration pattern, and the tracks below show FACETS purity, ploidy and WGD and the sample_data columns. With a maf, the bar inside a cell is a mutation (green missense, black truncating, brown in-frame, purple multiple). With genes empty, the top_genes most frequently altered genes are shown. In the example data TP53, ERBB2, BRCA1, NF1 and ESR1 are LOSS with LOH, RUNX1 is LOSS, BRCA2 and CCND3 GAIN, and RB1 and SMAD4 neutral.
+- 레전드(국문): **관심 유전자 × 샘플 판정 행렬(oncoprint).** 칸 색은 판정(AMP, GAIN, LOSS, DEEPDEL, 회색 변화 없음)이고, 분홍 점은 FACETS LOH입니다. 유전자는 변화가 있는 샘플 수 순서로 놓고 왼쪽에 비율, 오른쪽에 판정별 개수, 위에 샘플별 변화 유전자 수를 그립니다. 샘플은 변화 양상으로 정렬하고, 아래 주석 줄에 FACETS 순도·배수성·WGD와 sample_data의 열(예시: 나이 Age, 아형 Subtype)을 그립니다. 예시 데이터(관심 유전자 22개)에서는 MAP2K4와 CDH1이 50%로 가장 많이 변했고(16q·17p 소실, 대부분 LOH), ERBB2·GRB7, MYC, FGFR1, ZNF703, TP53이 40%였습니다. P08_T의 CCND1, P04_T의 MYC·FGFR1, P10_T의 MCL1, P03_T의 ERBB2·GRB7이 AMP입니다. 순도를 추정하지 못한 P02_T, P06_T, P09_T는 변화가 거의 잡히지 않았습니다. P08_T는 기준 복제수가 4라서 대부분 유전자가 LOSS입니다.
+- 레전드(영문): **Gene-of-interest × sample call matrix (oncoprint).** Cell colours are calls (AMP, GAIN, LOSS, DEEPDEL; gray no change), and pink dots mark FACETS LOH. Genes are ordered by the number of altered samples, with the percentage on the left, counts per call on the right and altered genes per sample on top; samples are sorted by their alteration pattern, and the tracks below show FACETS purity, ploidy and WGD and the sample_data columns (example: Age and Subtype). In the example data (22 genes of interest) MAP2K4 and CDH1 were altered most often (50%; 16q and 17p loss, mostly with LOH), followed by ERBB2/GRB7, MYC, FGFR1, ZNF703 and TP53 (40%). CCND1 in P08_T, MYC and FGFR1 in P04_T, MCL1 in P10_T and ERBB2/GRB7 in P03_T are AMP. P02_T, P06_T and P09_T, whose purity could not be estimated, show almost no changes. With a baseline of 4, most genes of P08_T are LOSS.
 
 **결과 2. 코호트 복제수 heatmap**
 - 결과 파일: `03_plots/cohort_heatmap.png` (PDF도 있음)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_2.png`** (원본: `cnv_summary/output/03_plots/cohort_heatmap.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_2.png`
 
-- 레전드(국문): **샘플 × 유전체 위치(bin_size, 기본 1Mb) 복제수 heatmap.** 색은 log2 복제수 비(centred)로 빨강이 증가, 파랑이 감소이며 ±1.5에서 자릅니다. 샘플이 여럿이면 비슷한 샘플끼리 묶여 반복되는 변화가 세로 띠로 보입니다. 예시 데이터에서는 6번 짧은 팔과 17번 끝·18번 앞쪽의 증가(빨강), 6번·13번 결실과 18번 끝 손실(파랑)이 보입니다.
-- 레전드(영문): **Copy-number heatmap of samples × genome position (bin_size, 1 Mb by default).** Colour is the centred log2 copy ratio, red for increase and blue for decrease, clipped at ±1.5. With several samples, similar samples are grouped and recurrent changes appear as vertical bands. In the example data increases (red) on 6p, the end of 17 and the start of 18, and decreases (blue) at the chromosome 6 and 13 deletions and the end of 18 are visible.
+- 레전드(국문): **코호트 전체 복제수 heatmap.** 행은 샘플, 열은 유전체 위치(bin_size, 기본 1Mb)이고, 색은 재중심화한 log2 복제수 비(빨강 증가, 파랑 감소)입니다. 샘플은 복제수 양상이 비슷한 것끼리 묶어 정렬합니다(샘플 2개 이상). 예시 데이터에서는 P08_T의 1q와 11q13이 가장 진하고, P04_T와 P10_T의 8q 증가, 여러 샘플의 16q 감소가 세로 줄로 보입니다. 순도가 낮은 샘플은 색이 옅습니다.
+- 레전드(영문): **Copy number across the cohort.** Rows are samples, columns genome bins (bin_size, 1 Mb by default), and colour the recentred log2 copy ratio (red gain, blue loss). Samples are clustered by similar profiles (two or more samples). In the example data 1q and 11q13 of P08_T are the darkest, and the 8q gain of P04_T and P10_T and the 16q loss of several samples appear as vertical stripes. Samples of low purity are pale.
 
 **결과 3. 위치별 gain·loss 빈도**
 - 결과 파일: `03_plots/frequency.png` (PDF도 있음)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_3.png`** (원본: `cnv_summary/output/03_plots/frequency.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_3.png`
 
-- 레전드(국문): **유전체 위치별 변화 샘플 비율.** 위쪽은 gain(AMP 포함, 진빨강은 AMP), 아래쪽은 loss(DEEPDEL 포함, 진파랑은 DEEPDEL)인 샘플의 비율(%)입니다. 코호트에서 반복되는 증폭·결실 위치를 찾는 데 씁니다. 예시 데이터는 샘플이 하나라 변화 구간이 모두 100%로 나옵니다.
-- 레전드(영문): **Fraction of samples changed at each position.** Above: samples with gain (AMP included, dark red for AMP); below: samples with loss (DEEPDEL included, dark blue for DEEPDEL), in percent. It finds recurrent amplified and deleted positions in a cohort. The example has one sample, so every changed region reaches 100%.
+- 레전드(국문): **유전체 위치별로 gain(위)·loss(아래)인 샘플 비율(Samples (%)).** 연한 색은 GAIN과 LOSS를 포함한 전체, 진한 색은 그중 AMP와 DEEPDEL입니다. 예시 데이터에서는 1q gain(20~30%, 일부 AMP), 8q gain(20~40%), 16q·17p loss(최대 70%)가 두드러져 HR+ 유방암의 전형적인 양상을 보입니다. 여성 샘플의 chrY는 판정하지 않으므로 그리지 않습니다. 몇 bin짜리 좁은 막대가 여러 샘플에서 함께 높게 솟는 곳(예: 2번, 9번)은 정상 기준의 잡음이나 공통 변이일 수 있어 해석에 주의합니다.
+- 레전드(영문): **Fraction of samples with gain (above) or loss (below) along the genome (Samples (%)).** Light colours include GAIN and LOSS, dark colours the AMP and DEEPDEL part. In the example data 1q gain (20-30%, partly AMP), 8q gain (20-40%), 16q and 17p loss (up to 70%) stand out, the typical pattern of HR+ breast cancer. chrY of female samples is not called and not drawn. Narrow bars of a few bins that rise in many samples at once (for example on chromosomes 2 and 9) may be noise of the normal reference or common variants and need care.
 
 **결과 4. 염색체 팔 단위 판정**
 - 결과 파일: `03_plots/arm_heatmap.png` (PDF도 있음), 표 `01_tables/arm_calls.tsv`
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_4.png`** (원본: `cnv_summary/output/03_plots/arm_heatmap.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_4.png`
 
-- 레전드(국문): **염색체 팔(p, q)마다 gain·loss 판정과 aneuploidy 점수.** 팔 길이의 대부분이 같은 방향으로 변하면 그 팔을 gain(빨강) 또는 loss(파랑)로 판정하고, 회색은 중립, 흰색은 데이터가 덮지 않은 팔입니다. 오른쪽 막대는 변한 팔 수(aneuploidy 점수)입니다. 예시 데이터에서는 6p gain, 6q·13q·17p·17q·18p·21p·21q loss, 18q 중립, 13p는 데이터 없음으로 aneuploidy 점수 8이었습니다. 21p는 GRCh38에 일부 서열과 타깃이 있어 판정되었습니다.
-- 레전드(영문): **Gain or loss per chromosome arm (p, q) and the aneuploidy score.** An arm mostly changed in one direction is called gain (red) or loss (blue); gray is neutral and white an arm without data. The bar on the right counts changed arms (aneuploidy score). In the example data 6p is gain, 6q, 13q, 17p, 17q, 18p, 21p and 21q loss, 18q neutral, and 13p without data, giving an aneuploidy score of 8. 21p is called because GRCh38 has some sequence and targets there.
+- 레전드(국문): **염색체 팔 단위 판정과 aneuploidy score.** 팔 길이의 대부분을 덮는 판정을 그 팔의 판정으로 칠하고(파랑 loss, 빨강 gain, 흰색 자료 없음), 오른쪽 막대는 변화가 있는 팔의 수(aneuploidy score)입니다. 13p, 14p, 15p, 22p처럼 짧은 팔에 타깃이 없으면 흰색입니다. 예시 데이터에서는 P08_T가 1q gain 외 거의 모든 팔이 loss(기준 복제수 4)로 점수가 가장 높고, P10_T는 1q·8q gain과 16q·17p loss, P04_T와 P05_T는 16q·17p loss가 보입니다.
+- 레전드(영문): **Chromosome-arm calls and aneuploidy score.** Each arm is coloured by the call covering most of its length (blue loss, red gain, white no data), and the bar on the right counts altered arms (aneuploidy score). Short arms without targets (13p, 14p, 15p, 22p) are white. In the example data P08_T has the highest score, with loss of nearly every arm except a 1q gain (baseline 4); P10_T shows 1q and 8q gain with 16q and 17p loss, and P04_T and P05_T 16q and 17p loss.
 
 **결과 5. 순도와 배수성**
 - 결과 파일: `03_plots/purity_ploidy.png` (PDF도 있음, facets_dir를 줄 때)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_5.png`** (원본: `cnv_summary/output/03_plots/purity_ploidy.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_5.png`
 
-- 레전드(국문): **샘플별 FACETS 순도(x축)와 배수성(y축).** 주황 마름모는 전체 유전체 배가(WGD) 추정 샘플, 파란 원은 WGD가 아닌 샘플입니다. 순도가 낮은 샘플은 복제수 판정을 조심해서 해석합니다. 예시 데이터는 순도 0.97, 배수성 3.08로 WGD 샘플입니다.
-- 레전드(영문): **FACETS purity (x axis) and ploidy (y axis) per sample.** Orange diamonds are samples with whole-genome doubling (WGD), blue circles samples without. Copy-number calls of low-purity samples need care. The example sample has purity 0.97 and ploidy 3.08 and is a WGD sample.
+- 레전드(국문): **샘플별 FACETS 순도와 배수성.** 점은 샘플이고, WGD가 있는 샘플은 주황 마름모로 표시합니다. 순도를 추정하지 못한 샘플은 그리지 않습니다. 예시 데이터에서는 대부분 순도 0.19~0.32, 배수성 1.7~2.2에 모였고, P08_T만 순도 0.61, 배수성 3.25의 WGD 종양으로 떨어져 있습니다. P02_T와 P09_T는 순도를 추정하지 못해 빠졌습니다.
+- 레전드(영문): **FACETS purity and ploidy per sample.** Points are samples, and samples with WGD are orange diamonds; samples without a purity estimate are not drawn. In the example data most samples gather at purity 0.19-0.32 and ploidy 1.7-2.2, with P08_T apart as a WGD tumor (purity 0.61, ploidy 3.25). P02_T and P09_T are missing because their purity could not be estimated.
 
 **결과 6. 유전체 불안정성**
 - 결과 파일: `03_plots/instability.png` (PDF도 있음), 표 `01_tables/instability.tsv`
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_6.png`** (원본: `cnv_summary/output/03_plots/instability.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_6.png`
 
-- 레전드(국문): **샘플별 변이 유전체 비율(FGA)과 LOH 비율.** 위는 판정이 중립이 아닌 유전체 비율(Fraction genome altered (FGA)), 아래는 FACETS LOH 비율로, FGA 순으로 정렬합니다. 두 값이 높을수록 유전체가 불안정한 종양입니다. 예시 데이터에서는 FGA 0.84, LOH 비율 0.55였습니다. 배수성 대비 판정이라 기준 복제수 4보다 낮은 넓은 구간이 FGA에 들어갑니다.
-- 레전드(영문): **Fraction of the genome altered (FGA) and LOH fraction per sample.** Top: fraction of the genome whose call is not neutral (Fraction genome altered (FGA)); bottom: FACETS LOH fraction; samples are sorted by FGA. Higher values mean a more unstable genome. In the example data FGA was 0.84 and the LOH fraction 0.55; calls are relative to ploidy, so wide regions below the baseline of 4 count towards FGA.
+- 레전드(국문): **샘플별 변이 유전체 비율(FGA)과 LOH 비율.** 위는 판정이 중립이 아닌 상염색체 유전체 비율(Fraction genome altered (FGA)), 아래는 FACETS LOH 비율이며, FGA 순으로 정렬합니다. 두 값이 높을수록 유전체가 불안정한 종양입니다. 예시 데이터에서는 P08_T의 FGA가 0.99로 가장 높고(기준 복제수 4 대비 판정), P10_T 0.37, P04_T 0.24 순이었습니다. P03_T는 순도 보정을 하지 않아 FGA는 0.08이지만, FACETS LOH 비율은 0.45로 가장 높았습니다.
+- 레전드(영문): **Fraction of the genome altered (FGA) and LOH fraction per sample.** Top: fraction of the autosomes whose call is not neutral (Fraction genome altered (FGA)); bottom: FACETS LOH fraction; samples are sorted by FGA. Higher values mean a more unstable genome. In the example data P08_T has the highest FGA (0.99, called against a baseline of 4), followed by P10_T (0.37) and P04_T (0.24). P03_T, called without purity correction, has an FGA of 0.08 but the highest FACETS LOH fraction (0.45).
 
 **결과 7. CNVkit과 FACETS 일치율**
 - 결과 파일: `03_plots/concordance.png` (PDF도 있음, facets_dir를 줄 때)
+- **포탈에 올릴 그림: `docs/CNV/modules/figures/results/cnv_summary_result_7.png`** (원본: `cnv_summary/output/03_plots/concordance.png`)
 
 그림: `docs/CNV/modules/figures/results/cnv_summary_result_7.png`
 
-- 레전드(국문): **두 방법의 총 복제수가 같은 유전체 길이 비율.** 샘플마다 CNVkit 정수 복제수와 FACETS 총 복제수가 같은 구간의 길이 비율(Length fraction with the same total copy number)입니다. 값이 낮으면 순도·배수성 적합이나 한쪽 방법의 분절을 확인합니다. 예시 데이터에서는 0.83(83.5%)이었습니다.
-- 레전드(영문): **Fraction of the genome where both methods give the same total copy number.** For each sample, the length fraction where the CNVkit integer copy number equals the FACETS total copy number (Length fraction with the same total copy number). Low values call for checking the purity and ploidy fit or the segmentation of either method. In the example data it was 0.83 (83.5%).
+- 레전드(국문): **두 방법의 정수 복제수 일치율.** 샘플마다 CNVkit과 FACETS의 총 복제수가 같은 유전체 길이의 비율입니다. 순도·배수성 적합이나 어느 한 방법의 분절을 점검하는 데 씁니다. FACETS 보정을 하지 않은 샘플은 비어 있습니다. 예시 데이터에서는 보정한 2배체 샘플(P04_T, P05_T, P07_T, P10_T)이 0.89~0.95로 잘 맞았고, WGD인 P08_T는 0.41로 낮았습니다. CNVkit이 정수로 바꿀 때 배수성 2를 가정하기 때문으로, WGD 종양에서는 FACETS의 정수 복제수를 기준으로 보는 것이 좋습니다.
+- 레전드(영문): **Agreement of integer copy numbers between the two methods.** For each sample, the fraction of the genome length where CNVkit and FACETS give the same total copy number; useful for checking the purity and ploidy fit or the segmentation of either method. Samples without FACETS correction are empty. In the example data the corrected diploid samples (P04_T, P05_T, P07_T, P10_T) agreed at 0.89-0.95, while the WGD tumor P08_T agreed at only 0.41, because CNVkit assumes a ploidy of 2 when converting to integers; for WGD tumors use the FACETS integer copy numbers as the reference.
