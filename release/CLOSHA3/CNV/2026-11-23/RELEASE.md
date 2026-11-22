@@ -26,7 +26,7 @@
 ## 원고와 그림
 
 - 모듈 원고: 결과 그림 18장과 레전드를 PRJNA1087680 예제(샘플별 그림 P08_T)로 교체, 업로드 목록 표 추가, 개념도 4장을 CC BY 논문 그림 리터치로 교체(CNVkit, HATCHet, CNApp), 카테고리(Preprocessing/Reference_Building, Calling/CNV_Calling 신규), 샘플시트 포탈 칸 형식(bullet), 스크립트 예제에 선택 인자 예시 값, cnv_summary 주석 표 예시(`tools/cnv/prjna1087680_sample_info.csv`).
-- 파이프라인 원고: 대표 이미지 = `cnv_summary_result_3.png`(위치별 gain·loss 빈도). 분석 개념 그림은 아직 직접 그린 그림입니다(다음 배포에서 논문 리터치로 교체 예정).
+- 파이프라인 원고: 대표 이미지 = `cnv_summary_result_3.png`(위치별 gain·loss 빈도). 분석 개념 그림은 TITAN(Genome Res 2014, CC BY) Fig. 2A, B를 리터치해 교체했습니다.
 - `portal_images/`와 `portal_images.zip`: 포탈에 올릴 PNG(모듈별 개념도 4장, 결과 18장, 파이프라인 노선도·개념도).
 
 ## 만든 방법과 확인

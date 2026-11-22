@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""CNV concept figure (SVG): allele states, depth ratio, B-allele frequency and calls.
+"""SUPERSEDED (2026-11-23): concept.svg is now made by make_concept_paper.py (retouched from TITAN,
+Genome Res 2014, CC BY). Running this script overwrites it with the old self-drawn figure.
+
+CNV concept figure (SVG): allele states, depth ratio, B-allele frequency and calls.
 
 Drawn from scratch (no published figure used). Values are schematic: a tumor with
 purity 0.8, ratios centred on the 2/1 state, as cnvkit_call does with FACETS.
