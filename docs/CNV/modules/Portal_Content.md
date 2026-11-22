@@ -91,8 +91,23 @@ Builds a CNVkit copy-number reference (reference.cnn) from the coverage of norma
 | 칸 | 국문 | 영문 |
 |---|---|---|
 | 샘플시트 제목 | 종양-정상 쌍 샘플 정보 | Tumor-normal sample sheet |
-| 샘플시트 본문 | 한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다. SampleID(필수): 종양 시료 ID이며, BAM 파일 이름이 이 ID로 시작해야 합니다. NormalID(필수 열): 짝 정상 시료 ID입니다. 이 모듈은 NormalID에 적힌 서로 다른 정상 시료들로 기준을 만들며, 모든 행이 비어 있으면(종양 단독 분석) 균일한 flat 기준을 만듭니다. Sex(선택): female 또는 male(f, m도 가능)이며, 이 모듈은 값의 형식만 확인하고 성염색체 판정은 cnvkit_call에서 합니다. cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다. | A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only. SampleID (required): tumor sample ID; the BAM file name must start with it. NormalID (required column): ID of the matched normal. This module builds the reference from the distinct normals in NormalID; when every row is empty (tumor-only analysis) it builds a uniform flat reference. Sex (optional): female or male (f or m also accepted); this module only checks the value, and cnvkit_call uses it for the sex chromosomes. The same file is used by cnvkit_reference, cnv_facets and cnvkit_call. |
 | 샘플시트 예시 제목 | sample_data.csv | |
+
+샘플시트 본문(국문):
+한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다.
+- SampleID (필수): 종양 시료 ID입니다. BAM 파일 이름이 이 ID로 시작해야 합니다.
+- NormalID (필수 열): 짝 정상 시료 ID입니다. 이 모듈은 NormalID에 적힌 서로 다른 정상 시료들로 기준을 만들고, 모든 행이 비어 있으면(종양 단독 분석) 균일한 flat 기준을 만듭니다.
+- Sex (선택): female 또는 male(f, m도 가능)입니다. 이 모듈은 값의 형식만 확인하고, 성염색체 판정은 cnvkit_call에서 합니다.
+
+cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다.
+
+샘플시트 본문(영문):
+A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only.
+- SampleID (required): tumor sample ID; the BAM file name must start with it.
+- NormalID (required column): ID of the matched normal. This module builds the reference from the distinct normals in NormalID; when every row is empty (tumor-only analysis) it builds a uniform flat reference.
+- Sex (optional): female or male (f or m also accepted). This module only checks the value; cnvkit_call uses it for the sex chromosomes.
+
+The same file is used by cnvkit_reference, cnv_facets and cnvkit_call.
 
 샘플시트 예시 본문:
 ```
@@ -228,8 +243,23 @@ Estimates tumor purity (the fraction of tumor cells), ploidy (the mean copy numb
 | 칸 | 국문 | 영문 |
 |---|---|---|
 | 샘플시트 제목 | 종양-정상 쌍 샘플 정보 | Tumor-normal sample sheet |
-| 샘플시트 본문 | 한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다. SampleID(필수): 종양 시료 ID이며, BAM 파일 이름이 이 ID로 시작해야 합니다. NormalID(필수 열): 짝 정상 시료 ID입니다. FACETS는 짝 정상이 있어야 하므로 NormalID가 빈 행은 건너뛰고, 모든 행이 비어 있으면(종양 단독 분석) 헤더만 있는 요약표를 쓰고 정상 종료합니다. Sex(선택): 이 모듈은 쓰지 않습니다. cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다. | A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only. SampleID (required): tumor sample ID; the BAM file name must start with it. NormalID (required column): ID of the matched normal. FACETS needs a matched normal, so rows without NormalID are skipped; when every row is empty (tumor-only analysis) the module writes a summary with the header only and exits normally. Sex (optional): not used by this module. The same file is used by cnvkit_reference, cnv_facets and cnvkit_call. |
 | 샘플시트 예시 제목 | sample_data.csv | |
+
+샘플시트 본문(국문):
+한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다.
+- SampleID (필수): 종양 시료 ID입니다. BAM 파일 이름이 이 ID로 시작해야 합니다.
+- NormalID (필수 열): 짝 정상 시료 ID입니다. FACETS는 짝 정상이 있어야 하므로 NormalID가 빈 행은 건너뜁니다. 모든 행이 비어 있으면(종양 단독 분석) 헤더만 있는 요약표를 쓰고 정상 종료합니다.
+- Sex (선택): 이 모듈은 쓰지 않습니다.
+
+cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다.
+
+샘플시트 본문(영문):
+A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only.
+- SampleID (required): tumor sample ID; the BAM file name must start with it.
+- NormalID (required column): ID of the matched normal. FACETS needs a matched normal, so rows without NormalID are skipped; when every row is empty (tumor-only analysis) the module writes a summary with the header only and exits normally.
+- Sex (optional): not used by this module.
+
+The same file is used by cnvkit_reference, cnv_facets and cnvkit_call.
 
 샘플시트 예시 본문:
 ```
@@ -395,8 +425,23 @@ Compares tumor BAM coverage with the normal reference to get copy ratios (log2),
 | 칸 | 국문 | 영문 |
 |---|---|---|
 | 샘플시트 제목 | 종양-정상 쌍 샘플 정보 | Tumor-normal sample sheet |
-| 샘플시트 본문 | 한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다. SampleID(필수): 종양 시료 ID이며, BAM 파일 이름이 이 ID로 시작해야 합니다. 모든 행을 분석합니다. NormalID(필수 열): 짝 정상 시료 ID입니다. 기준은 reference_dir에서 읽으므로 이 모듈에서는 참고용이며, 종양 단독 분석이면 비워 둡니다. Sex(선택): female 또는 male(f, m도 가능)이며, male이면 chrX·chrY의 기준 복제수를 절반으로 봅니다. 비우면 커버리지로 추정합니다. cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다. | A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only. SampleID (required): tumor sample ID; the BAM file name must start with it. Every row is analysed. NormalID (required column): ID of the matched normal; the reference is read from reference_dir, so here it is for reference only, and it stays empty in a tumor-only analysis. Sex (optional): female or male (f or m also accepted); for male samples the baseline copy number of chrX and chrY is halved. Empty: inferred from coverage. The same file is used by cnvkit_reference, cnv_facets and cnvkit_call. |
 | 샘플시트 예시 제목 | sample_data.csv | |
+
+샘플시트 본문(국문):
+한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다.
+- SampleID (필수): 종양 시료 ID입니다. BAM 파일 이름이 이 ID로 시작해야 하며, 모든 행을 분석합니다.
+- NormalID (필수 열): 짝 정상 시료 ID입니다. 기준은 reference_dir에서 읽으므로 이 모듈에서는 참고용이며, 종양 단독 분석이면 비워 둡니다.
+- Sex (선택): female 또는 male(f, m도 가능)입니다. male이면 chrX·chrY의 기준 복제수를 절반으로 봅니다. 비우면 커버리지로 추정합니다.
+
+cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다.
+
+샘플시트 본문(영문):
+A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only.
+- SampleID (required): tumor sample ID; the BAM file name must start with it. Every row is analysed.
+- NormalID (required column): ID of the matched normal. The reference is read from reference_dir, so here it is for reference only; it stays empty in a tumor-only analysis.
+- Sex (optional): female or male (f or m also accepted). For male samples the baseline copy number of chrX and chrY is halved. Empty: inferred from coverage.
+
+The same file is used by cnvkit_reference, cnv_facets and cnvkit_call.
 
 샘플시트 예시 본문:
 ```
@@ -571,8 +616,21 @@ Collects the per-sample copy-number calls into cohort tables, cohort figures and
 | 칸 | 국문 | 영문 |
 |---|---|---|
 | 샘플시트 제목 | 샘플 주석 표(선택) | Sample annotation table (optional) |
-| 샘플시트 본문 | sample_data를 줄 때의 형식입니다. 한 행에 종양 시료 하나를 적은 CSV 또는 TSV 표이며, 첫 행은 열 이름입니다. SampleID(필수): cnvkit_call의 SampleID와 같은 값입니다. 표에 없는 시료는 주석 줄에서 빈칸이 됩니다. 나머지 열(선택, 최대 8개): 조직형, 병기, 성별, 치료 반응 같은 시료 정보이며, 열마다 oncoprint 아래에 주석 줄 하나로 그립니다. 글자 열은 범주 색으로, 숫자 열은 색 농도로 그립니다. 비워 두면 FACETS 주석 줄(순도, 배수성, WGD)만 그립니다. 앞 모듈의 종양-정상 샘플 정보 파일과는 다른 파일입니다. | Format of sample_data. A CSV or TSV table with one tumor sample per row and column names in the first row. SampleID (required): the same value as the SampleID of cnvkit_call; samples missing from the table are blank in the annotation tracks. Other columns (optional, up to 8): sample information such as histology, stage, sex or treatment response, each drawn as one track under the oncoprint; text columns as category colours, numeric columns as a colour scale. Empty: only the FACETS tracks (purity, ploidy, WGD). This is not the tumor-normal sample sheet of the earlier modules. |
 | 샘플시트 예시 제목 | sample_info.csv | |
+
+샘플시트 본문(국문):
+sample_data를 줄 때의 형식입니다. 한 행에 종양 시료 하나를 적은 CSV 또는 TSV 표이며, 첫 행은 열 이름입니다.
+- SampleID (필수): cnvkit_call의 SampleID와 같은 값입니다. 표에 없는 시료는 주석 줄에서 빈칸이 됩니다.
+- 나머지 열 (선택, 최대 8개): 조직형, 병기, 성별, 치료 반응 같은 시료 정보입니다. 열마다 oncoprint 아래에 주석 줄 하나로 그리며, 글자 열은 범주 색으로, 숫자 열은 색 농도로 그립니다.
+
+비워 두면 FACETS 주석 줄(순도, 배수성, WGD)만 그립니다. 앞 모듈의 종양-정상 샘플 정보 파일과는 다른 파일입니다.
+
+샘플시트 본문(영문):
+Format of sample_data. A CSV or TSV table with one tumor sample per row and column names in the first row.
+- SampleID (required): the same value as the SampleID of cnvkit_call; samples missing from the table are blank in the annotation tracks.
+- Other columns (optional, up to 8): sample information such as histology, stage, sex or treatment response, each drawn as one track under the oncoprint; text columns as category colours, numeric columns as a colour scale.
+
+Empty: only the FACETS tracks (purity, ploidy, WGD). This is not the tumor-normal sample sheet of the earlier modules.
 
 샘플시트 예시 본문:
 ```
