@@ -76,7 +76,7 @@ Builds a CNVkit copy-number reference (reference.cnn) from the coverage of norma
 | 탭 | 필수 | 형식 | Name | Value | Description | English Description |
 |---|---|---|---|---|---|---|
 | Input | Required | Directory | input_dir | /data/bam | 정렬·중복 표시를 마친 BAM과 인덱스(.bai) 폴더(하위 폴더 포함). 파일 이름이 샘플 ID로 시작해야 함 | Folder of coordinate-sorted, duplicate-marked BAM files with .bai indexes (subfolders included); file names start with the sample ID |
-| Input | Required | File | sample_data | /data/samples.csv | 샘플 시트(CSV). 열: SampleID(종양), NormalID(짝 정상, 종양만이면 빈칸), Sex(선택). NormalID가 모두 비면 flat 기준 | Sample sheet (CSV) with SampleID (tumor), NormalID (matched normal; empty for tumor-only), and optional Sex. All NormalID empty gives a flat reference |
+| Input | Required | File | sample_data | /data/sample_data.csv | 샘플 시트(CSV). 열: SampleID(종양), NormalID(짝 정상, 종양만이면 빈칸), Sex(선택). NormalID가 모두 비면 flat 기준 | Sample sheet (CSV) with SampleID (tumor), NormalID (matched normal; empty for tumor-only), and optional Sex. All NormalID empty gives a flat reference |
 | Input | Required | File | genome_fasta | /ref/GRCh38.fa | BAM 정렬에 쓴 참조 FASTA. 같은 폴더에 .fai가 있어야 함 | Reference FASTA used for the alignment, with its .fai index beside it |
 | Output | Required | Directory | output_dir | /data/cnvkit_reference | 결과 폴더(01_reference/reference.cnn, 타깃·반타깃 BED, 02_normal_coverage/, 03_qc/normal_qc.tsv, 04_metadata/reference_info.tsv) | Output folder (01_reference/reference.cnn, target and antitarget BED, 02_normal_coverage/, 03_qc/normal_qc.tsv, 04_metadata/reference_info.tsv) |
 | Option | Optional | List | seq_method | hybrid | 시퀀싱 방식. hybrid = WES·캡처 패널, wgs = 전장 유전체, amplicon = 앰플리콘 패널 | Sequencing type: hybrid = WES or capture panel, wgs = whole genome, amplicon = amplicon panel |
@@ -88,16 +88,25 @@ Builds a CNVkit copy-number reference (reference.cnn) from the coverage of norma
 | Option | Optional | String | bam_suffix | | 이름이 이 글자로 끝나는 BAM만 사용(예: _marked.bam). 비우면 폴더의 모든 BAM | Only BAM files whose name ends with this text (for example _marked.bam). Empty: every BAM in the folder |
 
 ### 샘플시트
-| 열 | 필수 | 설명 | 예시 |
-|---|---|---|---|
-| SampleID | 필수 | 종양 시료 ID. BAM 파일 이름이 이 ID로 시작해야 함. 영문, 숫자, `.`, `_`, `-`만 사용 | TUMOR01 |
-| NormalID | 필수(열) | 짝 정상 시료 ID. 종양만 분석하면 빈칸 | NORMAL01 |
-| Sex | 선택 | female 또는 male. 비우면 커버리지로 추정 | female |
+| 칸 | 국문 | 영문 |
+|---|---|---|
+| 샘플시트 제목 | 종양-정상 쌍 샘플 정보 | Tumor-normal sample sheet |
+| 샘플시트 본문 | 한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다. SampleID(필수): 종양 시료 ID이며, BAM 파일 이름이 이 ID로 시작해야 합니다. NormalID(필수 열): 짝 정상 시료 ID입니다. 이 모듈은 NormalID에 적힌 서로 다른 정상 시료들로 기준을 만들며, 모든 행이 비어 있으면(종양 단독 분석) 균일한 flat 기준을 만듭니다. Sex(선택): female 또는 male(f, m도 가능)이며, 이 모듈은 값의 형식만 확인하고 성염색체 판정은 cnvkit_call에서 합니다. cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다. | A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only. SampleID (required): tumor sample ID; the BAM file name must start with it. NormalID (required column): ID of the matched normal. This module builds the reference from the distinct normals in NormalID; when every row is empty (tumor-only analysis) it builds a uniform flat reference. Sex (optional): female or male (f or m also accepted); this module only checks the value, and cnvkit_call uses it for the sex chromosomes. The same file is used by cnvkit_reference, cnv_facets and cnvkit_call. |
+| 샘플시트 예시 제목 | sample_data.csv | |
 
+샘플시트 예시 본문:
 ```
 SampleID,NormalID,Sex
-TUMOR01,NORMAL01,female
-TUMOR02,NORMAL02,male
+P01_T,P01_N,female
+P02_T,P02_N,female
+P03_T,P03_N,female
+P04_T,P04_N,female
+P05_T,P05_N,female
+P06_T,P06_N,female
+P07_T,P07_N,female
+P08_T,P08_N,female
+P09_T,P09_N,female
+P10_T,P10_N,female
 ```
 
 ### 주요 사항
@@ -120,7 +129,7 @@ TUMOR02,NORMAL02,male
 ```
 python cnvkit_reference.1.0.py \
   input_dir=/data/bam \
-  sample_data=/data/samples.csv \
+  sample_data=/data/sample_data.csv \
   genome_fasta=/ref/GRCh38.fa \
   output_dir=/data/cnvkit_reference \
   seq_method=hybrid \
@@ -200,7 +209,7 @@ Estimates tumor purity (the fraction of tumor cells), ploidy (the mean copy numb
 | 탭 | 필수 | 형식 | Name | Value | Description | English Description |
 |---|---|---|---|---|---|---|
 | Input | Required | Directory | input_dir | /data/bam | 정렬·중복 표시를 마친 BAM과 인덱스(.bai) 폴더(하위 폴더 포함). 파일 이름이 샘플 ID로 시작해야 함 | Folder of coordinate-sorted, duplicate-marked BAM files with .bai indexes (subfolders included); file names start with the sample ID |
-| Input | Required | File | sample_data | /data/samples.csv | 샘플 시트(CSV). 열: SampleID(종양), NormalID(짝 정상). NormalID가 빈 행은 건너뜀(모두 비면 FACETS 생략) | Sample sheet (CSV) with SampleID (tumor) and NormalID (matched normal); rows without NormalID are skipped (all empty: FACETS is skipped) |
+| Input | Required | File | sample_data | /data/sample_data.csv | 샘플 시트(CSV). 열: SampleID(종양), NormalID(짝 정상). NormalID가 빈 행은 건너뜀(모두 비면 FACETS 생략) | Sample sheet (CSV) with SampleID (tumor) and NormalID (matched normal); rows without NormalID are skipped (all empty: FACETS is skipped) |
 | Input | Required | File | snp_vcf | /ref/dbsnp_common.vcf.gz | 일반 생식세포 SNP 위치 VCF(dbSNP common 등, bgzip 또는 일반 VCF). 염색체 이름이 BAM과 같아야 함 | Common germline SNP sites (VCF, for example dbSNP common; bgzip or plain), with the same chromosome names as the BAM files |
 | Output | Required | Directory | output_dir | /data/cnv_facets | 결과 폴더(01_pileup/, 02_segments/<SampleID>.facets_segments.tsv, 03_plots/, 04_summary/facets_summary.tsv) | Output folder (01_pileup/, 02_segments/<SampleID>.facets_segments.tsv, 03_plots/, 04_summary/facets_summary.tsv) |
 | Option | Optional | List | genome | hg38 | 유전체 버전(hg38, hg19) | Genome build (hg38, hg19) |
@@ -216,11 +225,26 @@ Estimates tumor purity (the fraction of tumor cells), ploidy (the mean copy numb
 | Option | Optional | String | bam_suffix | | 이름이 이 글자로 끝나는 BAM만 사용(예: _marked.bam). 비우면 폴더의 모든 BAM | Only BAM files whose name ends with this text (for example _marked.bam). Empty: every BAM in the folder |
 
 ### 샘플시트
-| 열 | 필수 | 설명 | 예시 |
-|---|---|---|---|
-| SampleID | 필수 | 종양 시료 ID. BAM 파일 이름이 이 ID로 시작해야 함 | TUMOR01 |
-| NormalID | 필수 | 짝 정상 시료 ID. 빈 행은 이 모듈에서 건너뜀 | NORMAL01 |
-| Sex | 선택 | 이 모듈은 쓰지 않음(cnvkit_call에서 사용) | female |
+| 칸 | 국문 | 영문 |
+|---|---|---|
+| 샘플시트 제목 | 종양-정상 쌍 샘플 정보 | Tumor-normal sample sheet |
+| 샘플시트 본문 | 한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다. SampleID(필수): 종양 시료 ID이며, BAM 파일 이름이 이 ID로 시작해야 합니다. NormalID(필수 열): 짝 정상 시료 ID입니다. FACETS는 짝 정상이 있어야 하므로 NormalID가 빈 행은 건너뛰고, 모든 행이 비어 있으면(종양 단독 분석) 헤더만 있는 요약표를 쓰고 정상 종료합니다. Sex(선택): 이 모듈은 쓰지 않습니다. cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다. | A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only. SampleID (required): tumor sample ID; the BAM file name must start with it. NormalID (required column): ID of the matched normal. FACETS needs a matched normal, so rows without NormalID are skipped; when every row is empty (tumor-only analysis) the module writes a summary with the header only and exits normally. Sex (optional): not used by this module. The same file is used by cnvkit_reference, cnv_facets and cnvkit_call. |
+| 샘플시트 예시 제목 | sample_data.csv | |
+
+샘플시트 예시 본문:
+```
+SampleID,NormalID,Sex
+P01_T,P01_N,female
+P02_T,P02_N,female
+P03_T,P03_N,female
+P04_T,P04_N,female
+P05_T,P05_N,female
+P06_T,P06_N,female
+P07_T,P07_N,female
+P08_T,P08_N,female
+P09_T,P09_N,female
+P10_T,P10_N,female
+```
 
 ### 주요 사항
 | 국문 | 영문 |
@@ -242,7 +266,7 @@ Estimates tumor purity (the fraction of tumor cells), ploidy (the mean copy numb
 ```
 Rscript cnv_facets.1.0.R \
   input_dir=/data/bam \
-  sample_data=/data/samples.csv \
+  sample_data=/data/sample_data.csv \
   snp_vcf=/ref/dbsnp_common.vcf.gz \
   output_dir=/data/cnv_facets \
   genome=hg38 \
@@ -358,7 +382,7 @@ Compares tumor BAM coverage with the normal reference to get copy ratios (log2),
 | 탭 | 필수 | 형식 | Name | Value | Description | English Description |
 |---|---|---|---|---|---|---|
 | Input | Required | Directory | input_dir | /data/bam | 정렬·중복 표시를 마친 BAM과 인덱스(.bai) 폴더(하위 폴더 포함). 파일 이름이 샘플 ID로 시작해야 함 | Folder of coordinate-sorted, duplicate-marked BAM files with .bai indexes (subfolders included); file names start with the sample ID |
-| Input | Required | File | sample_data | /data/samples.csv | 샘플 시트(CSV). 열: SampleID(종양), NormalID, Sex(선택; 비우면 추정). 모든 SampleID를 분석 | Sample sheet (CSV) with SampleID (tumor), NormalID, and optional Sex (empty: inferred); every SampleID is analysed |
+| Input | Required | File | sample_data | /data/sample_data.csv | 샘플 시트(CSV). 열: SampleID(종양), NormalID, Sex(선택; 비우면 추정). 모든 SampleID를 분석 | Sample sheet (CSV) with SampleID (tumor), NormalID, and optional Sex (empty: inferred); every SampleID is analysed |
 | Input | Required | Directory | reference_dir | /data/cnvkit_reference | CNVkit 기준 폴더. 안에 01_reference/reference.cnn과 04_metadata/reference_info.tsv가 있어야 함 | CNVkit reference folder holding 01_reference/reference.cnn and 04_metadata/reference_info.tsv |
 | Output | Required | Directory | output_dir | /data/cnvkit_call | 결과 폴더(02_calls/ .cnr·.cns·.call.cns·.seg·.segments.tsv, 03_genes/<SampleID>.genes.tsv, 04_plots/, 05_summary/cnvkit_summary.tsv, all_samples.seg) | Output folder (02_calls/ .cnr, .cns, .call.cns, .seg, .segments.tsv; 03_genes/<SampleID>.genes.tsv; 04_plots/; 05_summary/cnvkit_summary.tsv and all_samples.seg) |
 | Input | Optional | Directory | facets_dir | | FACETS 결과 폴더. 안에 04_summary/facets_summary.tsv와 02_segments/<SampleID>.facets_segments.tsv가 있어야 함. 비우면 순도·배수성 보정 없이 판정 | FACETS folder with 04_summary/facets_summary.tsv and 02_segments/<SampleID>.facets_segments.tsv. Empty: calls without purity and ploidy correction |
@@ -368,11 +392,26 @@ Compares tumor BAM coverage with the normal reference to get copy ratios (log2),
 | Option | Optional | String | bam_suffix | | 이름이 이 글자로 끝나는 BAM만 사용(예: _marked.bam). 비우면 폴더의 모든 BAM | Only BAM files whose name ends with this text (for example _marked.bam). Empty: every BAM in the folder |
 
 ### 샘플시트
-| 열 | 필수 | 설명 | 예시 |
-|---|---|---|---|
-| SampleID | 필수 | 종양 시료 ID. 모든 행을 분석 | TUMOR01 |
-| NormalID | 필수(열) | 짝 정상 시료 ID. 이 모듈은 기준 폴더를 쓰므로 값은 참고용 | NORMAL01 |
-| Sex | 선택 | female 또는 male. 비우면 커버리지로 추정(chrX·chrY 판정에 사용) | female |
+| 칸 | 국문 | 영문 |
+|---|---|---|
+| 샘플시트 제목 | 종양-정상 쌍 샘플 정보 | Tumor-normal sample sheet |
+| 샘플시트 본문 | 한 행에 종양 시료 하나를 적은 CSV 표이며, 첫 행은 열 이름입니다. ID에는 영문, 숫자, 점(.), 밑줄(_), 하이픈(-)만 씁니다. SampleID(필수): 종양 시료 ID이며, BAM 파일 이름이 이 ID로 시작해야 합니다. 모든 행을 분석합니다. NormalID(필수 열): 짝 정상 시료 ID입니다. 기준은 reference_dir에서 읽으므로 이 모듈에서는 참고용이며, 종양 단독 분석이면 비워 둡니다. Sex(선택): female 또는 male(f, m도 가능)이며, male이면 chrX·chrY의 기준 복제수를 절반으로 봅니다. 비우면 커버리지로 추정합니다. cnvkit_reference, cnv_facets, cnvkit_call에 같은 파일을 씁니다. | A CSV table with one tumor sample per row and column names in the first row. IDs use letters, digits, dot (.), underscore (_) and hyphen (-) only. SampleID (required): tumor sample ID; the BAM file name must start with it. Every row is analysed. NormalID (required column): ID of the matched normal; the reference is read from reference_dir, so here it is for reference only, and it stays empty in a tumor-only analysis. Sex (optional): female or male (f or m also accepted); for male samples the baseline copy number of chrX and chrY is halved. Empty: inferred from coverage. The same file is used by cnvkit_reference, cnv_facets and cnvkit_call. |
+| 샘플시트 예시 제목 | sample_data.csv | |
+
+샘플시트 예시 본문:
+```
+SampleID,NormalID,Sex
+P01_T,P01_N,female
+P02_T,P02_N,female
+P03_T,P03_N,female
+P04_T,P04_N,female
+P05_T,P05_N,female
+P06_T,P06_N,female
+P07_T,P07_N,female
+P08_T,P08_N,female
+P09_T,P09_N,female
+P10_T,P10_N,female
+```
 
 ### 주요 사항
 | 국문 | 영문 |
@@ -394,7 +433,7 @@ Compares tumor BAM coverage with the normal reference to get copy ratios (log2),
 ```
 python cnvkit_call.1.0.py \
   input_dir=/data/bam \
-  sample_data=/data/samples.csv \
+  sample_data=/data/sample_data.csv \
   reference_dir=/data/cnvkit_reference \
   output_dir=/data/cnvkit_call \
   facets_dir=/data/cnv_facets \
@@ -527,6 +566,28 @@ Collects the per-sample copy-number calls into cohort tables, cohort figures and
 | Input | Optional | File | cytoband | | 내장 표 대신 쓸 UCSC cytoBand 파일(일반 또는 .gz). 비우면 genome의 내장 표 사용 | UCSC cytoBand file (plain or .gz) used instead of the bundled one. Empty: the bundled table of genome |
 | Option | Optional | Integer | bin_size | 1000000 | 코호트 heatmap, 빈도 그림, 샘플 유사도의 bin 크기(bp) | Bin size (bp) of the cohort heatmap, frequency plot and sample similarity |
 | Option | Optional | Integer | top_genes | 30 | genes가 비었을 때 oncoprint에 넣는 유전자 수 | Number of genes in the oncoprint when genes is empty |
+
+### 샘플시트
+| 칸 | 국문 | 영문 |
+|---|---|---|
+| 샘플시트 제목 | 샘플 주석 표(선택) | Sample annotation table (optional) |
+| 샘플시트 본문 | sample_data를 줄 때의 형식입니다. 한 행에 종양 시료 하나를 적은 CSV 또는 TSV 표이며, 첫 행은 열 이름입니다. SampleID(필수): cnvkit_call의 SampleID와 같은 값입니다. 표에 없는 시료는 주석 줄에서 빈칸이 됩니다. 나머지 열(선택, 최대 8개): 조직형, 병기, 성별, 치료 반응 같은 시료 정보이며, 열마다 oncoprint 아래에 주석 줄 하나로 그립니다. 글자 열은 범주 색으로, 숫자 열은 색 농도로 그립니다. 비워 두면 FACETS 주석 줄(순도, 배수성, WGD)만 그립니다. 앞 모듈의 종양-정상 샘플 정보 파일과는 다른 파일입니다. | Format of sample_data. A CSV or TSV table with one tumor sample per row and column names in the first row. SampleID (required): the same value as the SampleID of cnvkit_call; samples missing from the table are blank in the annotation tracks. Other columns (optional, up to 8): sample information such as histology, stage, sex or treatment response, each drawn as one track under the oncoprint; text columns as category colours, numeric columns as a colour scale. Empty: only the FACETS tracks (purity, ploidy, WGD). This is not the tumor-normal sample sheet of the earlier modules. |
+| 샘플시트 예시 제목 | sample_info.csv | |
+
+샘플시트 예시 본문:
+```
+SampleID,Stage,Sex,Vital status,Fraction genome altered
+TCGA-05-5423-01,II,Male,Alive,0.3749
+TCGA-49-AAR4-01,III,Male,Dead,0.0166
+TCGA-53-7624-01,IV,Female,Dead,0.6673
+TCGA-69-7980-01,I,Female,Alive,0.4262
+TCGA-75-5146-01,I,Male,Alive,0.3219
+TCGA-78-7163-01,I,Male,Alive,0.3872
+TCGA-86-A456-01,I,Female,Alive,0.03
+TCGA-95-7562-01,II,Male,Dead,0.4101
+TCGA-97-A4M2-01,I,Male,Alive,2.0E-4
+TCGA-L9-A5IP-01,IV,Female,Dead,0.2286
+```
 
 ### 주요 사항
 | 국문 | 영문 |
