@@ -636,17 +636,17 @@ Empty: only the FACETS tracks (purity, ploidy, WGD). This is not the tumor-norma
 
 샘플시트 예시 본문:
 ```
-SampleID,Stage,Sex,Vital status,Fraction genome altered
-TCGA-05-5423-01,II,Male,Alive,0.3749
-TCGA-49-AAR4-01,III,Male,Dead,0.0166
-TCGA-53-7624-01,IV,Female,Dead,0.6673
-TCGA-69-7980-01,I,Female,Alive,0.4262
-TCGA-75-5146-01,I,Male,Alive,0.3219
-TCGA-78-7163-01,I,Male,Alive,0.3872
-TCGA-86-A456-01,I,Female,Alive,0.03
-TCGA-95-7562-01,II,Male,Dead,0.4101
-TCGA-97-A4M2-01,I,Male,Alive,2.0E-4
-TCGA-L9-A5IP-01,IV,Female,Dead,0.2286
+SampleID,Age,Subtype
+P01_T,40,HR+
+P02_T,49,HR+
+P03_T,37,HR+
+P04_T,42,HR+
+P05_T,39,HR+
+P06_T,46,HR+
+P07_T,33,HR+
+P08_T,45,HR+
+P09_T,48,HR+
+P10_T,23,HR+
 ```
 
 ### 주요 사항

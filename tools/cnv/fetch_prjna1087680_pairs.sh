@@ -10,6 +10,11 @@
 # copy-number genes fixed from the literature before any CNV result (2026-11-22): amplified ERBB2/GRB7, MYC,
 # CCND1, FGFR1/ZNF703, MDM2, PIK3CA, MCL1, PPM1D, CCNE1, EGFR; deleted TP53, MAP2K4, CDH1, PTEN, RB1, CDKN2A,
 # BRCA1, BRCA2, NF1, MAP3K1. All symbols checked in UCSC hg38 refFlat.
+# Sample annotations (sample_data= of cnv_summary): tools/cnv/prjna1087680_sample_info.csv, age at diagnosis
+# and subtype per patient from Table S1 of the paper (mmc2.xlsx, Europe PMC supplementary files of
+# PMC12866091), matched by the BioSample isolate (YBC patient ID); the age in Table S1 equals the BioSample
+# age for all 10 patients. P01 YBC1881, P02 YBC992, P03 YBC762, P04 YBC1593, P05 YBC1283, P06 YBC773,
+# P07 YBC817, P08 YBC1022, P09 YBC320, P10 YBC331. All 10 are HR+.
 #
 # Choice of the 10 pairs (fixed before any CNV result was seen, 2026-11-18): of the 32 patients with both
 # a tumor and a blood run, the 10 with the most tumor sequence (base count). Patients are renamed P01-P10
