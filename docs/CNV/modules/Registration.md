@@ -4,7 +4,7 @@ CNV 모듈 등록 정보 (스크립트 최신 버전 기준)
 
 CLOSHA에 CNV 모듈을 등록할 때 쓰는 Input / Output / Option 정리다. 기준은 `scripts/CNV/`의 모듈별 최신 버전(아래 표)이고, 모든 스크립트는 `key=value` 인자를 받고, Python 모듈(cnvkit_reference, cnvkit_call, cnv_summary)은 `--key=value`, `--key value`도 받는다(CLOSHA는 Python 모듈에 `--key value`로 넘긴다; 2026-11-17 CLOSHA 첫 실행 오류 `Invalid argument format: --input_dir`로 고침). 모든 모듈은 `output_dir/logs/`에 `<시각>_<PID>.log`(stdout)와 `<시각>_<PID>.error.log`(stderr)를 남기며, 실행할 때마다 `output_dir`에서 `logs/`를 뺀 나머지를 지우고 시작한다. 입력이 `output_dir` 안에 있으면 지우기 전에 멈춘다.
 
-CNV 파이프라인은 CLOSHA 3.0에서 처음 배포하므로 모든 모듈의 배포 번호는 1.0이다.
+CNV 파이프라인은 CLOSHA 3.0에서 처음 배포했다(2026-11-18, 모든 모듈 1.0). 2026-11-23 배포에서 cnvkit_call만 1.1(작업 파일 1.3)로 올렸다.
 
 ## 0. 파이프라인 흐름
 ```
@@ -23,7 +23,7 @@ CNV 파이프라인은 CLOSHA 3.0에서 처음 배포하므로 모든 모듈의 
 |---|---|---|---|
 | cnvkit_reference | `cnvkit_reference.1.0.py` | bx_cnvkit.1.0 | `python cnvkit_reference.1.0.py key=value ...` |
 | cnv_facets | `cnv_facets.1.0.R` | bx_facets.1.0 | `Rscript cnv_facets.1.0.R key=value ...` |
-| cnvkit_call | `cnvkit_call.1.1.py` (배포 1.0) | bx_cnvkit.1.0 | `python cnvkit_call.1.1.py key=value ...` |
+| cnvkit_call | `cnvkit_call.1.3.py` (배포 1.1) | bx_cnvkit.1.0 | `python cnvkit_call.1.1.py key=value ...` |
 | cnv_summary | `cnv_summary.1.0.py` | bx_cnvkit.1.0 | `python cnv_summary.1.0.py key=value ...` |
 
 공통 입력:

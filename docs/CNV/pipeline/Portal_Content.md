@@ -18,7 +18,7 @@ KOBIC 포탈의 CNV 파이프라인 상세 페이지에 들어갈 국문/영문 
 | Reference | https://doi.org/10.1186/s13059-024-03294-8 |
 | Keyword(태그) | somatic CNV, copy number variation, tumor purity, ploidy, LOH, tumor-only, cancer genomics, WES, WGS |
 | 대분류 / 중분류 | 등록 메모: 포탈 파이프라인 목록에서 가장 가까운 것을 고릅니다(후보: Genomics / Variant analysis). |
-| 대표 이미지 | 등록 메모: 결과 그림을 본 뒤 고릅니다(후보: cnv_facets allele_specific, cnvkit_call genome_profile). |
+| 대표 이미지 | `docs/CNV/modules/figures/results/cnv_summary_result_3.png` (cnv_summary 위치별 gain·loss 빈도: 예시 10명에서 1q·8q gain, 16q·17p loss가 한눈에 보임. 예제를 돌연변이까지 그린 온코프린트로 바꾸면 `cnv_summary_result_1.png`로 교체) |
 
 ## 1. 파이프라인 소개 / Introduction
 
