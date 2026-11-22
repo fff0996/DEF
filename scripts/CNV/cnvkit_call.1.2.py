@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Version 1.2 (changes from cnvkit_call.1.2.py):
+# Version 1.2 (changes from cnvkit_call.1.1.py):
 #   Female samples (Sex female, or inferred female) lose chrY before calling: their
 #   chrY bins carry only mismapped reads, and 1.1 called them DEEPDEL or AMP, which
 #   showed as a chrY loss in almost every sample of the cohort plots. The .cnr, .cns,
