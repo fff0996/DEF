@@ -97,23 +97,26 @@ KOBIC 포탈의 파이프라인 페이지와 모듈 등록 화면에 넣을 원�
 ### 5.2 카테고리와 아이콘
 모듈 카테고리는 **CLOSHA 프로그램 목록(대분류 / 중분류)**에서 고른다. 분석 단계(기능) 기준이므로 다른 파이프라인의 모듈도 같은 목록에 넣을 수 있다. 목록은 `docs/ATAC-seq/CLOSHA_program_categories.xlsx`에 있다.
 
-| 대분류 | 중분류 | 모듈 (ATAC-seq, 공간 전사체) |
+| 대분류 | 중분류 | 모듈 (ATAC-seq, 공간 전사체, scGPT, CNV) |
 |---|---|---|
 | Quality_Control | **Alignment_QC** (신규) | ATAC_QC, ATAC_QC_plot |
 | | Assembly_QC, Raw_Data_QC | — |
 | **Preprocessing** (신규) | **Normalization** (신규) | spatial_prep, spatial_hd_prep |
 | | **Data_Preparation** (신규) | scgpt_prep |
 | | **Embedding** (신규) | scgpt_embed (세포 외 유전자·샘플 임베딩도 같은 칸) |
+| | **Reference_Building** (신규) | cnvkit_reference (정상 시료 기준선·인덱스·DB를 만드는 모듈, 판정은 하지 않음) |
 | **Classification** (신규) | **Sample_Classification** (신규) | scgpt_train, scgpt_predict, scgpt_compare (세포 유형 분류 모델이 생기면 Cell_Classification) |
 | Mapping | Short_Read_Alignment | bowtie2, GATK_MarkDuplicates, organellar_filter |
 | | Transcript_Alignment | — |
 | Assembly | Hybrid_Assembly, Short_Read_Assembly | — |
-| **Calling** (신규) | **Peak_Calling** (신규) | MACS3_callpeak_ATAC, replicate_consistency (나중에 CNV_Calling 등) |
+| **Calling** (신규) | **Peak_Calling** (신규) | MACS3_callpeak_ATAC, replicate_consistency |
+| | **CNV_Calling** (신규) | cnv_facets, cnvkit_call |
 | **Clustering** (신규) | **Spatial_Clustering** (신규) | spatial_cluster, spatial_merge, spatial_hd_cluster, spatial_niche |
 | Statistics_and_Visualization | **Differential_Analysis** (신규) | differential_accessibility, spatial_condition_de |
 | | **Functional_Analysis** (신규) | functional_enrichment, spatial_de_enrichment |
 | | **Spatial_Omics** (신규) | spatial_svf, spatial_hd_svf, spatial_signature_score |
-| | Genomic_Visualization, Mathematical_based_Tool | — |
+| | Genomic_Visualization | cnv_summary |
+| | Mathematical_based_Tool | — |
 | Annotation | Gene_Prediction, Genome_Annotation | — |
 | | **Peak_Annotation** (신규) | peak_annotation |
 | | **Regulatory_Annotation** (신규) | atac_motif, tf_footprinting |

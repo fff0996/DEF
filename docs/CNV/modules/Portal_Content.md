@@ -11,7 +11,7 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 - 포탈 등록 화면의 기반 이미지 출처(Bootstrap) 칸은 `Apptainer`입니다(작업이 SIF로 실행되므로). 모듈별 "실행 이미지" 절의 DEF Bootstrap(`docker`)은 이미지를 만들 때 쓴 DEF 파일의 값이라 다릅니다. 기반 이미지(From)는 모든 모듈이 Rocky Linux 9.8(`rockylinux/rockylinux:9.8.20260525.0`)입니다.
 - CNV 파이프라인은 CLOSHA 3.0에서 처음 배포하므로 모든 모듈의 버전은 1.0입니다.
 - 모든 모듈은 `output_dir/logs/`에 실행 로그(`.log`)와 오류 로그(`.error.log`)를 남기고, 실행할 때마다 `output_dir`에서 `logs/`를 뺀 나머지를 지웁니다.
-- 카테고리: CLOSHA 프로그램 목록에 복제수 변이 분석에 맞는 중분류가 없어 Omics / Variant_Calling(신규)을 제안합니다. 이름은 CNV만이 아니라 SNV·indel 검출 모듈도 담을 수 있게 일반 이름으로 지었습니다. cnv_summary는 그림과 표를 만드는 모듈이라 기존 Statistics_and_Visualization / Genomic_Visualization에 둡니다.
+- 카테고리: 대분류 = 분석 단계, 중분류 = 구체적 작업이라는 규칙(`docs/CLOSHA_Portal_Guide_v1.md` 5.2)에 따라 모듈의 목적대로 나눴습니다(2026-11-22 결정). cnv_facets와 cnvkit_call은 분절마다 복제수와 LOH를 판정하므로 Calling / CNV_Calling(신규, Peak_Calling 옆)입니다. cnvkit_reference는 판정을 하지 않고 정상 시료로 bin과 기준 커버리지(reference.cnn)를 만드는 준비 단계라 Preprocessing / Reference_Building(신규)입니다. 기존 Normalization은 데이터를 정규화해 넘기는 칸이고(종양 커버리지 정규화는 cnvkit_call 안에서 함), Data_Preparation은 분석 대상 데이터를 다듬는 칸이라 맞지 않습니다. cnv_summary는 새로 판정하지 않고 코호트 통계와 그림·표를 만드는 모듈이라 기존 Statistics_and_Visualization / Genomic_Visualization에 둡니다.
 
 ---
 
@@ -23,8 +23,8 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 | 모듈명 | cnvkit_reference | cnvkit_reference |
 | 서브 타이틀 | 정상 시료 복제수 기준 만들기 | Copy-number reference from normal samples |
 | 버전 | 1.0 | |
-| 카테고리 대분류 | Omics | Omics |
-| 카테고리 중분류 | Variant_Calling (신규) | Variant_Calling (new) |
+| 카테고리 대분류 | Preprocessing | Preprocessing |
+| 카테고리 중분류 | Reference_Building (신규) | Reference_Building (new) |
 | 태그 | CNV, copy number, CNVkit, reference, WES, WGS, targeted panel | |
 | 레퍼런스 URL | https://cnvkit.readthedocs.io/ | |
 | 컨테이너 이미지 | bx_cnvkit.1.0 | |
@@ -151,8 +151,8 @@ python cnvkit_reference.1.0.py \
 | 모듈명 | cnv_facets | cnv_facets |
 | 서브 타이틀 | 순도·배수성·대립유전자별 복제수 추정 | Purity, ploidy and allele-specific copy number |
 | 버전 | 1.0 | |
-| 카테고리 대분류 | Omics | Omics |
-| 카테고리 중분류 | Variant_Calling (신규) | Variant_Calling (new) |
+| 카테고리 대분류 | Calling | Calling |
+| 카테고리 중분류 | CNV_Calling (신규) | CNV_Calling (new) |
 | 태그 | CNV, FACETS, tumor purity, ploidy, LOH, allele-specific copy number | |
 | 레퍼런스 URL | https://github.com/mskcc/facets | |
 | 컨테이너 이미지 | bx_facets.1.0 | |
@@ -300,8 +300,8 @@ Rscript cnv_facets.1.0.R \
 | 모듈명 | cnvkit_call | cnvkit_call |
 | 서브 타이틀 | 종양 복제수 분절과 판정 | Tumor copy-number segmentation and calling |
 | 버전 | 1.0 | |
-| 카테고리 대분류 | Omics | Omics |
-| 카테고리 중분류 | Variant_Calling (신규) | Variant_Calling (new) |
+| 카테고리 대분류 | Calling | Calling |
+| 카테고리 중분류 | CNV_Calling (신규) | CNV_Calling (new) |
 | 태그 | CNV, CNVkit, copy number, segmentation, amplification, deletion | |
 | 레퍼런스 URL | https://cnvkit.readthedocs.io/ | |
 | 컨테이너 이미지 | bx_cnvkit.1.0 | |
