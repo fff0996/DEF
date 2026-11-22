@@ -7,7 +7,7 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 - 필수(Required) 입력·출력은 Value가 비어 있으면 포탈에 등록되지 않으므로 예시 경로(`/data/…`, `/ref/…`)를 넣었습니다. 기본값이 아니며, 실행할 때 캔버스에서 실제 경로로 바꿉니다. 예시 경로가 그대로 넘어가면 스크립트가 "not found"로 멈춥니다.
 - 스레드 수 옵션(`threads`)은 포탈에 등록하지 않습니다. 실행 환경의 Processor Core 선택이 곧 스레드 수입니다(스크립트가 `auto`로 할당된 코어 수를 읽습니다).
 - 선택(Optional) 입력은 빈 값이 "사용 안 함"입니다. 경로를 넣어 두면 그 경로를 실제로 찾으므로 Value를 비워 둡니다.
-- 스크립트 사용 예제는 등록하는 인자를 모두 적었고, 기본값이 있는 옵션은 기본값으로 적었습니다. 예시 값은 사람 GRCh38 WES 기준입니다.
+- 스크립트 사용 예제는 포탈에 등록하는 인자를 선택 인자까지 모두 적었습니다(threads는 등록하지 않으므로 뺌). 기본값이 있는 옵션은 기본값으로, 기본값이 빈 선택 인자는 예시 값으로 적었습니다. 예시 값은 사람 GRCh38 WES 기준입니다. 예시 값이 든 선택 인자(access_bed, bam_suffix, sample_data, maf, cytoband 등)는 해당 파일이 없거나 쓰지 않을 때 비워 둡니다. bam_suffix=_marked.bam은 GATK_MarkDuplicates 결과(<이름>_marked.bam)만 고르는 예입니다.
 - 포탈 등록 화면의 기반 이미지 출처(Bootstrap) 칸은 `Apptainer`입니다(작업이 SIF로 실행되므로). 모듈별 "실행 이미지" 절의 DEF Bootstrap(`docker`)은 이미지를 만들 때 쓴 DEF 파일의 값이라 다릅니다. 기반 이미지(From)는 모든 모듈이 Rocky Linux 9.8(`rockylinux/rockylinux:9.8.20260525.0`)입니다.
 - CNV 파이프라인은 CLOSHA 3.0에서 처음 배포하므로 모든 모듈의 버전은 1.0입니다.
 - 모든 모듈은 `output_dir/logs/`에 실행 로그(`.log`)와 오류 로그(`.error.log`)를 남기고, 실행할 때마다 `output_dir`에서 `logs/`를 뺀 나머지를 지웁니다.
@@ -126,8 +126,10 @@ python cnvkit_reference.1.0.py \
   seq_method=hybrid \
   targets_bed=/ref/exome_targets.bed \
   annotation=/ref/refFlat.txt \
+  access_bed=/ref/access.hg38.bed \
   target_avg_size=auto \
-  antitarget_avg_size=auto
+  antitarget_avg_size=auto \
+  bam_suffix=_marked.bam
 ```
 
 ### 주요 결과 이미지
@@ -252,7 +254,8 @@ Rscript cnv_facets.1.0.R \
   min_base_q=20 \
   pseudo_snps=100 \
   min_purity=0.2 \
-  seed=1234
+  seed=1234 \
+  bam_suffix=_marked.bam
 ```
 
 ### 주요 결과 이미지
@@ -397,7 +400,8 @@ python cnvkit_call.1.0.py \
   facets_dir=/data/cnv_facets \
   genes=/data/genes.txt \
   segment_method=cbs \
-  amp_ratio=2
+  amp_ratio=2 \
+  bam_suffix=_marked.bam
 ```
 
 ### 주요 결과 이미지
@@ -546,7 +550,10 @@ python cnv_summary.1.0.py \
   output_dir=/data/cnv_summary \
   facets_dir=/data/cnv_facets \
   genes=/data/genes.txt \
+  sample_data=/data/sample_info.csv \
+  maf=/data/mutations.maf \
   genome=hg38 \
+  cytoband=/ref/cytoBand.hg38.txt.gz \
   bin_size=1000000 \
   top_genes=30
 ```
