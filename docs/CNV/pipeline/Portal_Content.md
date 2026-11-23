@@ -15,7 +15,7 @@ KOBIC 포탈의 CNV 파이프라인 상세 페이지에 들어갈 국문/영문 
 | Pipeline Name | `Somatic_Copy_Number_Variation_Pipeline` |
 | 서브 타이틀(국문) | 체세포 복제수 변이 분석 |
 | 서브 타이틀(영문) | Somatic copy number variation analysis |
-| 구성 모듈 | cnv_facets, cnvkit_reference, cnvkit_call, cnv_summary |
+| 구성 모듈 | fastp, bwa_mem, samtools_sort, GATK_MarkDuplicates (전처리), cnv_facets, cnvkit_reference, cnvkit_call, cnv_summary |
 | Version | 1.0 (CLOSHA 3.0 첫 배포) |
 | Reference | https://doi.org/10.1186/s13059-024-03294-8 |
 | Keyword(태그) | somatic CNV, copy number variation, tumor purity, ploidy, LOH, tumor-only, cancer genomics, WES, WGS |
@@ -68,8 +68,8 @@ Across a cohort, gain and loss frequency along the genome, arm-level changes, th
 - **포탈에 올릴 그림: `D:\CNV_release_2026-11-23\portal_images\pipeline\pipeline.png`**
 
 ### 대체 텍스트 (alt)
-- 국문: Somatic CNV 파이프라인 흐름도. BAM에서 FACETS로 순도·배수성·대립유전자별 복제수를, CNVkit으로 정상 기준을 만든 뒤, CNVkit 판정을 FACETS 값으로 보정하고 코호트 요약과 리포트로 이어짐. 짝 정상이 없으면 FACETS 단계는 비고 보정 없이 이어짐.
-- English: Somatic CNV pipeline workflow. From BAM files, FACETS estimates purity, ploidy and allele-specific copy number and CNVkit builds a normal reference; CNVkit calls corrected with the FACETS values lead to a cohort summary and report. Without a matched normal the FACETS step is empty and the calls are not corrected.
+- 국문: Somatic CNV 파이프라인 흐름도. FASTQ를 fastp, bwa_mem, samtools_sort, GATK_MarkDuplicates로 전처리해 중복 표시 BAM을 만들고, 이 BAM에서 FACETS로 순도·배수성·대립유전자별 복제수를, CNVkit으로 정상 기준을 만든 뒤, CNVkit 판정을 FACETS 값으로 보정하고 코호트 요약과 리포트로 이어짐. 짝 정상이 없으면 FACETS 단계는 비고 보정 없이 이어짐.
+- English: Somatic CNV pipeline workflow. FASTQ files are preprocessed with fastp, bwa_mem, samtools_sort and GATK_MarkDuplicates into duplicate-marked BAM files; from these, FACETS estimates purity, ploidy and allele-specific copy number and CNVkit builds a normal reference; CNVkit calls corrected with the FACETS values lead to a cohort summary and report. Without a matched normal the FACETS step is empty and the calls are not corrected.
 
 ## 4. 분석 개념 / Analysis concept
 
