@@ -74,7 +74,7 @@ m.node(527, 940, "ggsashimi", w=242, color=RED)
 m.node(1068, 990, "RNA_ExpressionViz", w=354, color=GREEN)
 m.node(1038, 1133, "Gene_network", w=294, color=GREEN)
 m.node(1046, 1272, "Cluster_profiler", w=310, color=GREEN)
-m.node(1150, 1500, "RNA_Survival", w=270, color=TEAL)
+m.node(1150, 1500, "survival_analysis", w=310, color=TEAL)
 
 # ---- inputs
 m.tag(135, y0, "FASTQ.GZ", "in", gap=50, icon="fastq")
