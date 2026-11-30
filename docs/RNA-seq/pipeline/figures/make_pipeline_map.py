@@ -84,7 +84,7 @@ m.tag(950, y0, "BAM", "in", gap=50, icon="bam")
 m.tag(483, 705, "count matrix (CSV)", "in", gap=50)
 m.tag(803, 705, "table (CSV)", "in", gap=50)
 m.tag(343, 940, "AS results (TXT)", "in", gap=50)
-m.refs(1150, 1500, [("count matrix (CSV)", "doc"), ("clinical data (CSV, TSV)", "doc")])
+m.refs(1150, 1500, [("clinical data (CSV, TSV)", "doc")])   # the only input added by the survival module
 
 # ---- outputs
 m.tag(1383, y0, "TPM matrix (CSV)", "out", gap=50)
