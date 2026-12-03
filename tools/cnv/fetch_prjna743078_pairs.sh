@@ -67,15 +67,28 @@ echo "$TABLE" | while read -r id run geo pat np u1 m1 u2 m2; do
 	echo "$O/fastq/${id}_2.fastq.gz ${u2#*/} $m2 $PAIRS"
 done > "$O/files.txt"
 export ENA_HOST
+# Count the intact reads of a gzipped ENA FASTQ: every record must be @<run>.<i> with i = 1, 2, 3 ... in order,
+# a '+' line and a quality line as long as the sequence. Prints the count, or -1 at the first broken record.
+# (A dropped connection that curl restarts writes the file again from read 1 after a garbled stretch; a line
+# count alone does not see that.)
+fq_check() {
+	gzip -dc "$1" 2>/dev/null | awk '
+		NR % 4 == 1 { i++; n = $1; sub(/^@[^.]*\./, "", n); if ($0 !~ /^@/ || n != i) { print -1; bad = 1; exit } }
+		NR % 4 == 2 { len = length($0) }
+		NR % 4 == 3 && !/^\+/ { print -1; bad = 1; exit }
+		NR % 4 == 0 && length($0) != len { print -1; bad = 1; exit }
+		END { if (!bad) print (NR % 4 ? -1 : NR / 4) }'
+}
+export -f fq_check
 fetch_one() {
 	f=$1; u=$2; m=$3; n=$4
 	if [ "$n" -gt 0 ]; then
 		[ -s "$f.subok" ] && return 0
 		for attempt in $(seq 1 10); do
 			echo "start $(basename "$f") (first $n read pairs, attempt $attempt)"
-			( set +o pipefail; curl -sS -fL --retry 5 "https://$ENA_HOST/$u" 2>/dev/null | gzip -dc 2>/dev/null |
+			( set +o pipefail; curl -sS -fL "https://$ENA_HOST/$u" 2>/dev/null | gzip -dc 2>/dev/null |
 				head -n $((4 * n)) | gzip -1 > "$f.part" )
-			got=$(( $(gzip -dc "$f.part" | wc -l) / 4 ))
+			got=$(fq_check "$f.part")
 			if [ "$got" -eq "$n" ]; then mv "$f.part" "$f"; echo "$n reads" > "$f.subok"; echo "done  $(basename "$f")"; return 0; fi
 			echo "short $(basename "$f") ($got of $n reads): starting again in 30 s"; rm -f "$f.part"; sleep 30
 		done
