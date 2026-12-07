@@ -24,10 +24,15 @@
 # Next step on CLOSHA: fastp -> bwa_mem (GRCh38) -> SAMtools_sort -> GATK_MarkDuplicates, then the CNV
 # pipeline. The target BED (SureSelect V5 on hg38) is prepared separately.
 #
-# Usage: [PAIRS=20000000] [JOBS=6] bash tools/cnv/fetch_prjna743078_pairs.sh <output folder>
+# KEEP_RAW=1 (recommended, 176 GB): whole files go to <output folder>/raw with md5 checks and resume, and the
+# fastq/ files are cut from them.
+#
+# Usage: [KEEP_RAW=1] [PAIRS=20000000] [JOBS=6] bash tools/cnv/fetch_prjna743078_pairs.sh <output folder>
 set -euo pipefail
 O=${1:?usage: fetch_prjna743078_pairs.sh <output folder>}
+KEEP_RAW=${KEEP_RAW:-0}
 mkdir -p "$O/fastq"
+[ "$KEEP_RAW" = 1 ] && mkdir -p "$O/raw"
 ENA_HOST=${ENA_HOST:-ftp.ebi.ac.uk}   # same files as ftp.sra.ebi.ac.uk; the CLOSHA login node resolves only this one
 PAIRS=${PAIRS:-20000000}
 JOBS=${JOBS:-6}
@@ -66,12 +71,12 @@ echo "$TABLE" | while read -r id run geo pat np u1 m1 u2 m2; do
 	echo "$O/fastq/${id}_1.fastq.gz ${u1#*/} $m1 $PAIRS"
 	echo "$O/fastq/${id}_2.fastq.gz ${u2#*/} $m2 $PAIRS"
 done > "$O/files.txt"
-export ENA_HOST
+export ENA_HOST KEEP_RAW
 # Count the intact reads of a gzipped ENA FASTQ: every record must be @<run>.<i> with i = 1, 2, 3 ... in order,
 # a '+' line and a quality line as long as the sequence. Prints the count, or -1 at the first broken record.
 # Bytes damaged during the transfer garble a stretch of the decompressed text, gzip often carries on, and a cut
 # stream never reaches its CRC, so a line count alone does not see it (2026-12-07: 11 of 46 files). Damage of a
-# few bases inside a record still passes; only whole files with md5 (PAIRS=0) rule that out.
+# few bases inside a record still passes; only whole files with md5 (KEEP_RAW=1 or PAIRS=0) rule that out.
 fq_check() {
 	gzip -dc "$1" 2>/dev/null | awk '
 		NR % 4 == 1 { i++; n = $1; sub(/^@[^.]*\./, "", n); if ($0 !~ /^@/ || n != i) { print -1; bad = 1; exit } }
@@ -81,8 +86,33 @@ fq_check() {
 		END { if (!bad) print (NR % 4 ? -1 : NR / 4) }'
 }
 export -f fq_check
+# Whole file with resume, accepted only when its md5 is the one ENA lists
+fetch_whole() {
+	local w=$1 u=$2 m=$3 attempt
+	[ -s "$w.md5ok" ] && return 0
+	for attempt in $(seq 1 30); do
+		echo "start $(basename "$w") (whole file, attempt $attempt)"
+		if curl -sS -fL -C - --retry 5 --retry-delay 20 -o "$w" "https://$ENA_HOST/$u"; then got=all; else got=part; fi
+		# also checked after a failed call: resuming a file that is already complete is an error for curl
+		if [ -s "$w" ] && echo "$m  $w" | md5sum -c --status -; then echo ok > "$w.md5ok"; echo "md5ok $(basename "$w")"; return 0; fi
+		if [ "$got" = all ]; then echo "md5 mismatch $(basename "$w") (attempt $attempt): fetching again"; rm -f "$w"
+		else echo "interrupted $(basename "$w") (attempt $attempt): resuming in 30 s"; fi
+		sleep 30
+	done
+	echo "FAILED download $(basename "$w") after 30 attempts (run again)"; return 1
+}
+export -f fetch_whole
 fetch_one() {
 	f=$1; u=$2; m=$3; n=$4
+	if [ "$n" -gt 0 ] && [ "$KEEP_RAW" = 1 ]; then
+		w=$(dirname "$(dirname "$f")")/raw/$(basename "$f")
+		fetch_whole "$w" "$u" "$m" || return 1
+		[ -s "$f.subok" ] && return 0
+		( set +o pipefail; gzip -dc "$w" 2>/dev/null | head -n $((4 * n)) | gzip -1 > "$f.part" )
+		got=$(fq_check "$f.part")
+		if [ "$got" -eq "$n" ]; then mv "$f.part" "$f"; echo "$n reads" > "$f.subok"; echo "done  $(basename "$f")"; return 0; fi
+		echo "FAILED cut $(basename "$f") ($got of $n reads; disk full?)"; rm -f "$f.part"; return 1
+	fi
 	if [ "$n" -gt 0 ]; then
 		[ -s "$f.subok" ] && return 0
 		for attempt in $(seq 1 10); do
@@ -95,17 +125,7 @@ fetch_one() {
 		done
 		echo "FAILED $(basename "$f") after 10 attempts (run again)"; return 1
 	fi
-	[ -s "$f.md5ok" ] && return 0
-	for attempt in $(seq 1 30); do
-		if curl -sS -fL -C - --retry 5 --retry-delay 20 -o "$f" "https://$ENA_HOST/$u"; then
-			if echo "$m  $f" | md5sum -c --status -; then echo ok > "$f.md5ok"; echo "done  $(basename "$f")"; return 0; fi
-			echo "md5 mismatch $(basename "$f") (attempt $attempt): fetching again"; rm -f "$f"
-		else
-			echo "interrupted $(basename "$f") (attempt $attempt): resuming in 30 s"
-		fi
-		sleep 30
-	done
-	echo "FAILED download $(basename "$f") after 30 attempts (run again)"; return 1
+	fetch_whole "$f" "$u" "$m"
 }
 export -f fetch_one
 status=0
