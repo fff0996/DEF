@@ -75,8 +75,9 @@ done > "$O/files.txt"
 export ENA_HOST
 # Count the intact reads of a gzipped ENA FASTQ: every record must be @<run>.<i> with i = 1, 2, 3 ... in order,
 # a '+' line and a quality line as long as the sequence. Prints the count, or -1 at the first broken record.
-# (A dropped connection that curl restarts writes the file again from read 1 after a garbled stretch; a line
-# count alone does not see that.)
+# Bytes damaged during the transfer garble a stretch of the decompressed text, gzip often carries on, and a cut
+# stream never reaches its CRC, so a line count alone does not see it (2026-12-07: 11 of 46 files). Damage of a
+# few bases inside a record still passes; only whole files with md5 (PAIRS=0) rule that out.
 fq_check() {
 	gzip -dc "$1" 2>/dev/null | awk '
 		NR % 4 == 1 { i++; n = $1; sub(/^@[^.]*\./, "", n); if ($0 !~ /^@/ || n != i) { print -1; bad = 1; exit } }
