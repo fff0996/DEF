@@ -4,6 +4,8 @@
 # Afterwards run KEEP_RAW=1 fetch_prjna743078_pairs.sh <output folder>: it skips the marked files, cuts fastq/
 # and writes the sample sheet and MAF. Interrupted files resume; run the same command again after a stop, never
 # two runs at once. ENA refused ascp 4.0.0 with every key (2026-12-07); ascp 4.4.7 with the RSA key works.
+# Encrypted with aes128gcm because it authenticates the data: with -T (no encryption) 2 of the first 9 files
+# arrived damaged (md5 mismatch, fine when fetched again).
 #
 # Usage: [ASCP=~/.aspera/sdk/ascp] [KEY=~/.aspera/sdk/aspera_bypass_rsa.pem] [JOBS=3] [RATE=100m] bash tools/cnv/fetch_prjna743078_aspera.sh <output folder>
 set -euo pipefail
@@ -17,7 +19,7 @@ get() {
 	[ -s "$w.md5ok" ] && return 0
 	for attempt in $(seq 1 20); do
 		echo "$(date '+%F %T') start $b (attempt $attempt)"
-		[ -s "$w" ] || "$ASCP" -q -T -k 1 -l "$RATE" -P 33001 -i "$KEY" "era-fasp@fasp.sra.ebi.ac.uk:$u" "$w" < /dev/null || true
+		[ -s "$w" ] || "$ASCP" -q -c aes128gcm -k 1 -l "$RATE" -P 33001 -i "$KEY" "era-fasp@fasp.sra.ebi.ac.uk:$u" "$w" < /dev/null || true
 		if [ -s "$w" ]; then
 			if echo "$m  $w" | md5sum -c --status -; then echo ok > "$w.md5ok"; echo "$(date '+%F %T') md5ok $b"; return 0; fi
 			echo "md5 mismatch $b: fetching again"; rm -f "$w"
