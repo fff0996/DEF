@@ -254,13 +254,13 @@ python3 fluoclip_inference.py \
 ### 주요 결과 이미지
 예시 데이터는 마우스 뇌 조직 형광 영상 12장(염색 4종, 염색마다 3장)입니다.
 
-**결과 1. 초점 등급 예측 예시**
-- 결과 파일: `scores.json` (그림은 원본 영상에 등급을 붙여 만듦)
+**결과 1. 예측된 초점 등급**
+- 결과 파일: `scores.json` (앞부분)
 
 그림: `docs/FluoCLIP/portal_images/fluoclip_inference_result_1.png`
 
-- 레전드(국문): **Cy3 영상 세 장의 예측 초점 등급.** 영상 아래 FocusRank가 예측 등급이며 숫자가 클수록 흐립니다. 세 장은 서로 다른 시야이므로 밝기나 구조가 아니라 선명한 정도를 봅니다. 예시 데이터에서는 sample_12가 1, sample_10이 5, sample_08이 9로 예측되었습니다. 이화여대 CVLab 제공.
-- 레전드(영문): **Predicted focus ranks of three Cy3 images.** FocusRank below each image is the predicted rank; a larger number means more blur. The three images show different fields, so compare sharpness rather than brightness or structure. In the example data sample_12 was ranked 1, sample_10 ranked 5 and sample_08 ranked 9. Courtesy of Ewha CVLab.
+- 레전드(국문): **영상마다 예측된 초점 등급(scores.json).** prepared_image는 평가한 영상, focus_rank는 예측 등급입니다. 0이 가장 선명하고 9가 가장 흐립니다. 예시 데이터에서는 영상 12장의 등급이 기록되었으며, 그림은 앞부분 5장입니다.
+- 레전드(영문): **Predicted focus rank of each image (scores.json).** prepared_image is the assessed image and focus_rank its predicted rank, from 0 (sharpest) to 9 (most blurred). In the example data ranks were written for 12 images; the first five are shown.
 
 ---
 

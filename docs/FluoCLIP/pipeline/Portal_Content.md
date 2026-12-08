@@ -16,7 +16,7 @@ KOBIC 포탈의 FluoCLIP 파이프라인 상세 페이지에 들어갈 국문/�
 | Reference | https://arxiv.org/abs/2602.23791 |
 | Keyword(태그) | fluorescence microscopy, focus quality assessment, image quality control, bioimaging, stain-aware analysis, vision-language model, deep learning |
 | 대분류 / 중분류 | Bioimaging / Microscopy_Image_QC (이화여대 제안, 신규) |
-| 대표 이미지 | `docs/FluoCLIP/portal_images/fluoclip_inference_result_1.png` (Cy3 영상 세 장과 초점 등급) |
+| 대표 이미지 | `docs/FluoCLIP/portal_images/pipeline_thumbnail.png` (예제 영상 sample_12, 초점 등급 1) |
 
 등록 메모: 파이프라인 이름은 이화여대가 정한 이름을 그대로 씁니다. 대표 이미지는 예제 영상의 공개 허락을 받은 뒤 올립니다.
 
