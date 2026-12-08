@@ -72,8 +72,8 @@ Converts fluorescence microscopy images into PNG files that FluoCLIP reads and l
 ### 입출력 / 파라미터
 | 탭 | 필수 | 형식 | Name | Value | Description | English Description |
 |---|---|---|---|---|---|---|
-| Input | Required | Directory | input_dir | /data/images | 원본 영상(TIFF, PNG, JPEG) 폴더. 영상이나 채널마다 염색이 다르면 같은 폴더에 sample_sheet.csv를 함께 둠 | Folder of original images (TIFF, PNG, JPEG); put sample_sheet.csv in the same folder when stains differ between images or channels |
-| Output | Required | Directory | output_dir | /data/fluoclip_prepare | 결과 폴더(images/*.png, manifest.csv) | Output folder (images/*.png, manifest.csv) |
+| Input | Required | Directory | input_dir | ${INPUT_DIR} | 원본 영상(TIFF, PNG, JPEG) 폴더. 영상이나 채널마다 염색이 다르면 같은 폴더에 sample_sheet.csv를 함께 둠 | Folder of original images (TIFF, PNG, JPEG); put sample_sheet.csv in the same folder when stains differ between images or channels |
+| Output | Required | Directory | output_dir | ${OUTPUT_DIR}/fluoclip_prepare | 결과 폴더(images/*.png, manifest.csv) | Output folder (images/*.png, manifest.csv) |
 | Option | Optional | List | stain | | 샘플시트가 없을 때 폴더 전체에 적용할 염색 하나(Alexa-488, Hoechst-34580, Alexa-647, Cy3) | One stain for the whole folder when there is no sample sheet (Alexa-488, Hoechst-34580, Alexa-647, Cy3) |
 | Option | Optional | String | channel_map | | 샘플시트가 없을 때 채널과 염색의 대응. 예: R=Alexa-647,G=Alexa-488,B=Hoechst-34580 또는 C0=Alexa-488,C1=Cy3 | Channel-to-stain map when there is no sample sheet, e.g. R=Alexa-647,G=Alexa-488,B=Hoechst-34580 or C0=Alexa-488,C1=Cy3 |
 
@@ -136,8 +136,8 @@ sample_12,sample_12.tif,Cy3
 ### 스크립트 사용 예제
 ```
 python3 fluoclip_prepare.py \
-  --input_dir /data/images \
-  --output_dir /data/fluoclip_prepare
+  --input_dir ${INPUT_DIR} \
+  --output_dir ${OUTPUT_DIR}/fluoclip_prepare
 ```
 
 ### 주요 결과 이미지
@@ -221,9 +221,9 @@ Predicts a focus rank (0 to 9) for each fluorescence image or channel with the t
 ### 입출력 / 파라미터
 | 탭 | 필수 | 형식 | Name | Value | Description | English Description |
 |---|---|---|---|---|---|---|
-| Input | Required | Directory | input_dir | /data/fluoclip_prepare | 준비된 영상 폴더. 안에 manifest.csv(열: sample_id, prepared_image, stain)와 그 목록의 PNG(images/)가 있어야 함 | Folder of prepared images with manifest.csv (columns sample_id, prepared_image, stain) and the listed PNG files (images/) |
-| Output | Required | Directory | output_dir | /data/fluoclip_inference | 결과 폴더(scores.json, manifest.csv) | Output folder (scores.json, manifest.csv) |
-| Input | Required | File | checkpoint | /ref/fluoclip_best.ckpt | 학습된 FluoCLIP 가중치(fluoclip_best.ckpt) | Trained FluoCLIP weights (fluoclip_best.ckpt) |
+| Input | Required | Directory | input_dir | ${OUTPUT_DIR}/fluoclip_prepare | 준비된 영상 폴더. 안에 manifest.csv(열: sample_id, prepared_image, stain)와 그 목록의 PNG(images/)가 있어야 함 | Folder of prepared images with manifest.csv (columns sample_id, prepared_image, stain) and the listed PNG files (images/) |
+| Output | Required | Directory | output_dir | ${OUTPUT_DIR}/fluoclip_inference | 결과 폴더(scores.json, manifest.csv) | Output folder (scores.json, manifest.csv) |
+| Input | Required | File | checkpoint | ${MODEL_DIR}/fluoclip_best.ckpt | 학습된 FluoCLIP 가중치(fluoclip_best.ckpt) | Trained FluoCLIP weights (fluoclip_best.ckpt) |
 | Option | Optional | Integer | batch_size | 16 | 한 번에 추론할 영상 수 | Images per inference batch |
 
 ### 주요 사항
@@ -245,9 +245,9 @@ Predicts a focus rank (0 to 9) for each fluorescence image or channel with the t
 ### 스크립트 사용 예제
 ```
 python3 fluoclip_inference.py \
-  --input_dir /data/fluoclip_prepare \
-  --output_dir /data/fluoclip_inference \
-  --checkpoint /ref/fluoclip_best.ckpt \
+  --input_dir ${OUTPUT_DIR}/fluoclip_prepare \
+  --output_dir ${OUTPUT_DIR}/fluoclip_inference \
+  --checkpoint ${MODEL_DIR}/fluoclip_best.ckpt \
   --batch_size 16
 ```
 
@@ -322,8 +322,8 @@ Joins the predicted focus ranks with the original image names and stains into on
 ### 입출력 / 파라미터
 | 탭 | 필수 | 형식 | Name | Value | Description | English Description |
 |---|---|---|---|---|---|---|
-| Input | Required | Directory | input_dir | /data/fluoclip_inference | 예측 결과 폴더. 안에 manifest.csv(영상 목록과 염색)와 scores.json(예측 등급)이 있어야 함 | Prediction folder with manifest.csv (image list and stains) and scores.json (predicted ranks) |
-| Output | Required | Directory | output_dir | /data/fluoclip_report | 결과 폴더(results.csv) | Output folder (results.csv) |
+| Input | Required | Directory | input_dir | ${OUTPUT_DIR}/fluoclip_inference | 예측 결과 폴더. 안에 manifest.csv(영상 목록과 염색)와 scores.json(예측 등급)이 있어야 함 | Prediction folder with manifest.csv (image list and stains) and scores.json (predicted ranks) |
+| Output | Required | Directory | output_dir | ${OUTPUT_DIR}/fluoclip_report | 결과 폴더(results.csv) | Output folder (results.csv) |
 
 ### 주요 사항
 | 국문 | 영문 |
@@ -341,8 +341,8 @@ Joins the predicted focus ranks with the original image names and stains into on
 ### 스크립트 사용 예제
 ```
 python3 fluoclip_report.py \
-  --input_dir /data/fluoclip_inference \
-  --output_dir /data/fluoclip_report
+  --input_dir ${OUTPUT_DIR}/fluoclip_inference \
+  --output_dir ${OUTPUT_DIR}/fluoclip_report
 ```
 
 ### 주요 결과 이미지
