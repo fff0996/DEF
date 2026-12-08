@@ -143,13 +143,21 @@ python3 fluoclip_prepare.py \
 ### 주요 결과 이미지
 예시 데이터는 마우스 뇌 조직 형광 영상 12장(염색 4종, 염색마다 3장)입니다.
 
-**결과 1. 준비된 영상과 목록**
-- 결과 파일: `images/sample_10.png`, `manifest.csv`
+**결과 1. 변환된 영상**
+- 결과 파일: `images/sample_10.png`
 
 그림: `docs/FluoCLIP/portal_images/fluoclip_prepare_result_1.png`
 
-- 레전드(국문): **변환된 PNG와 manifest.csv의 기록.** 왼쪽은 PNG로 바꾼 영상(표시용으로 축소)이고, 오른쪽은 같은 영상의 manifest.csv 한 행입니다. original_image는 원본 파일, prepared_image는 변환된 PNG, stain은 염색 이름입니다. 원본과 염색 이름이 맞게 이어졌는지 확인합니다. 예시 데이터에서는 영상 12장이 모두 변환되어 manifest.csv에 12행이 기록되었습니다. 이화여대 CVLab 제공.
-- 레전드(영문): **A converted PNG and its record in manifest.csv.** Left, the image converted to PNG (reduced for display); right, its row in manifest.csv, where original_image is the source file, prepared_image the converted PNG and stain the stain name. Check that each image carries the right stain. In the example data all 12 images were converted and manifest.csv has 12 rows. Courtesy of Ewha CVLab.
+- 레전드(국문): **PNG로 변환된 형광 영상.** Cy3로 염색한 마우스 뇌 조직 영상(sample_10)입니다. 원본 TIFF의 전체 시야를 자르지 않고 PNG로 바꾸며, 이 영상으로 초점 등급을 예측합니다. 예시 데이터에서는 영상 12장이 모두 변환되었습니다. 영상: 이화여대 CVLab 제공.
+- 레전드(영문): **A fluorescence image converted to PNG.** Mouse brain tissue stained with Cy3 (sample_10). The whole field of the original TIFF is converted without cropping, and the focus rank is predicted from this image. In the example data all 12 images were converted. Image courtesy of Ewha CVLab.
+
+**결과 2. 영상 목록**
+- 결과 파일: `manifest.csv`
+
+그림: `docs/FluoCLIP/portal_images/fluoclip_prepare_result_2.png`
+
+- 레전드(국문): **영상마다 원본 파일과 염색을 기록한 목록.** 한 행이 영상 하나입니다. sample_id는 영상 이름, original_image는 원본 파일, prepared_image는 변환된 PNG, stain은 염색입니다. 염색이 잘못 적히면 등급도 달라질 수 있으므로 stain 열을 확인합니다. 예시 데이터에서는 12행이며 염색 4종이 3장씩 있습니다.
+- 레전드(영문): **List of the original file and stain of each image.** Each row is one image: sample_id is its name, original_image the source file, prepared_image the converted PNG and stain the stain. Check the stain column, because a wrong stain can change the rank. The example data have 12 rows, three images for each of four stains.
 
 ---
 
