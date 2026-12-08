@@ -263,3 +263,29 @@ NODE_PATH=<scratch>/docxgen/node_modules node docs/tools/make_portal_docx.js \
 - [ ] 실행 이미지 절에 분석도구(버전·홈페이지), 태그, 내용(국문·영문)이 있고 From에 digest가 없다.
 - [ ] 모듈마다 실행 이미지 절이 있고, 값이 DEF 파일과 같다.
 - [ ] Word 파일을 md에서 다시 만들어 함께 커밋했다.
+
+## 8. shared_data 예제 인풋 폴더 구조
+
+서버 shared_data의 예제 데이터는 아래 구조로 둔다(사용자 제공, 2026-12-08). 파이프라인마다 번호를 붙인 폴더를 만들고, 그 아래 `rawdata`와 `testdata`를 같은 모양으로 둔다.
+
+```text
+example3/
+├── 01.파이프라인 1/
+│   ├── rawdata/
+│   │   ├── {프로젝트 1 ID}/
+│   │   │   ├── {input_dir}/
+│   │   │   │   ├── fastq/
+│   │   │   │   └── metadata/
+│   │   │   ├── 모듈 1/output
+│   │   │   └── 모듈 2/output
+│   │   └── {프로젝트 2 ID}/
+│   │       ├── {input_dir}/
+│   │       │   ├── fastq/
+│   │       │   └── metadata/
+│   │       ├── 모듈 1/output
+│   │       └── 모듈 2/output
+│   └── testdata/
+│       ├── {프로젝트 1 ID}/    (rawdata와 같은 구조)
+│       └── {프로젝트 2 ID}/    (rawdata와 같은 구조)
+└── 02.파이프라인 2/            (01과 같은 구조)
+```
