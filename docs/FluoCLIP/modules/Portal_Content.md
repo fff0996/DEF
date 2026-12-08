@@ -7,6 +7,7 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 - 필수 입력·출력의 Value는 예시 경로이며, 실행할 때 캔버스에서 실제 경로로 바꿉니다.
 - 포탈 등록 화면의 기반 이미지 출처(Bootstrap) 칸은 `Apptainer`, 기반 이미지(From)는 Ubuntu 22.04입니다.
 - 이용 조건: 코드와 가중치는 비상업적 연구·교육·공공 목적의 CLOSHA 공개 서비스에 쓸 수 있습니다(이화여대 회신, 2026-12-08). 예제 영상의 공개 여부는 확인 중입니다.
+- FluoCLIP은 공식 버전 번호가 없어 이화여대가 정한 등록 버전 1.0으로 적었습니다(소스 커밋 b1793a4, 2026-04-10). CLIP 1.0은 소스의 setup.py 값입니다.
 - 그림 파일은 저장소에 올리지 않고 `D:\FluoCLIP_KOBIC\portal\images`에 둡니다.
 
 ---
@@ -39,8 +40,8 @@ KOBIC 포탈의 "파이프라인 모듈" 등록 화면에 들어갈 모듈별 �
 
 | 분석도구 | 버전 | 홈페이지 |
 |---|---|---|
-| FluoCLIP | b1793a4 | https://github.com/FluoCLIP/FluoCLIP |
-| CLIP (RN50) | - | https://github.com/openai/CLIP |
+| FluoCLIP | 1.0 | https://github.com/FluoCLIP/FluoCLIP |
+| CLIP (RN50) | 1.0 | https://github.com/openai/CLIP |
 | Python | 3.8.20 | https://www.python.org/ |
 | PyTorch (CUDA 11.3) | 1.10.1 | https://pytorch.org/ |
 | torchvision | 0.11.2 | https://pytorch.org/vision/ |
@@ -180,8 +181,8 @@ python3 fluoclip_prepare.py \
 
 | 분석도구 | 버전 | 홈페이지 |
 |---|---|---|
-| FluoCLIP | b1793a4 | https://github.com/FluoCLIP/FluoCLIP |
-| CLIP (RN50) | - | https://github.com/openai/CLIP |
+| FluoCLIP | 1.0 | https://github.com/FluoCLIP/FluoCLIP |
+| CLIP (RN50) | 1.0 | https://github.com/openai/CLIP |
 | Python | 3.8.20 | https://www.python.org/ |
 | PyTorch (CUDA 11.3) | 1.10.1 | https://pytorch.org/ |
 | torchvision | 0.11.2 | https://pytorch.org/vision/ |
@@ -283,8 +284,8 @@ python3 fluoclip_inference.py \
 
 | 분석도구 | 버전 | 홈페이지 |
 |---|---|---|
-| FluoCLIP | b1793a4 | https://github.com/FluoCLIP/FluoCLIP |
-| CLIP (RN50) | - | https://github.com/openai/CLIP |
+| FluoCLIP | 1.0 | https://github.com/FluoCLIP/FluoCLIP |
+| CLIP (RN50) | 1.0 | https://github.com/openai/CLIP |
 | Python | 3.8.20 | https://www.python.org/ |
 | PyTorch (CUDA 11.3) | 1.10.1 | https://pytorch.org/ |
 | torchvision | 0.11.2 | https://pytorch.org/vision/ |
