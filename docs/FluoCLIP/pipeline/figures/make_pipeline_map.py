@@ -33,4 +33,4 @@ m.tag(290, y2, "JSON, CSV", "in", gap=50)
 m.tag(820, y3, "Focus quality table\n(CSV)", "out", gap=50)
 
 m.save(HERE / "pipeline.svg", W, H, "FluoCLIP_Focus_QC",
-       [(PURPLE, "Image preparation"), (BLUE, "Focus rank prediction (GPU)"), (GREEN, "Good / Moderate / Bad report")], 1110)
+       [(PURPLE, "Image preparation"), (BLUE, "Focus rank prediction (GPU)"), (GREEN, "Focus rank report (CSV)")], 1110)
