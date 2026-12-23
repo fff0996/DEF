@@ -1,0 +1,357 @@
+Bootstrap: docker
+From: rockylinux/rockylinux@sha256:8101994123cf3d0a8fee517bee7f39e555c7d92bd2d9eb3303cc988a0eeed00f
+
+# =============================================================================
+# mitoz.3.6
+#
+# [PURPOSE]
+#   MitoZ 3.6 (animal mitochondrial genome assembly, annotation and
+#   visualization) for CLOSHA 3.0, written by KOBIC for the Chungnam National
+#   University request of 2026-12-22 in place of the Docker Hub image
+#   guanliangmeng/mitoz:3.6 (Ubuntu 18.04, Miniconda and the defaults channel).
+#
+#   [MANDATORY BUILD RULES]
+#   1) Base OS is Rocky Linux 9 (official image, pinned by digest).
+#   2) Anaconda Inc. repositories are never used (no repo.anaconda.com, no
+#      defaults / main / r / anaconda channels, no Miniconda). conda comes
+#      from Miniforge (conda-forge GitHub release, SHA256-checked) and only
+#      conda-forge and bioconda are used, with --override-channels and strict
+#      channel priority. Every recorded package URL is checked.
+#
+# [TOOL LOCATION]
+#   MitoZ and its tools (SPAdes, MEGAHIT, BLAST, HMMER, Infernal, Circos,
+#   fastp, samtools and others, from the bioconda mitoz 3.6 package) are in
+#   the environment /opt/bio; /opt/bio/bin is first on PATH, so mitoz and
+#   mitoz-tools are called by name.
+#
+# [NCBI TAXONOMY DATABASE]
+#   MitoZ opens the NCBI Taxonomy database through ete3, which by default
+#   reads ~/.etetoolkit/taxa.sqlite in the user's home and downloads it from
+#   NCBI when it is missing. Here the database is built once during the build
+#   from the NCBI taxdump (MD5-checked) into /opt/bio/share/ete3, and ete3's
+#   default path is changed to that file, so a run never writes to the home
+#   directory and needs no network. The taxonomy is the NCBI release of the
+#   build date (recorded in /opt/bio/share/ete3/taxdump.md5).
+#
+# [BUILD WORKSPACE AND HOST PROTECTION]
+#   Same blocks as KOBIC policy 1.7 (copied from bx_cnvkit.1.0.def): private
+#   tmpfs over /tmp, /var/tmp and /dev/shm, a mount allow-list, the
+#   container-private workspace /__closha_build/work holding HOME, TMPDIR,
+#   the Miniforge installer, conda caches and the taxdump download, and a
+#   checked cleanup of that exact workspace. No %setup or %pre.
+#   Building needs internet access to github.com, conda.anaconda.org and
+#   ftp.ncbi.nih.gov.
+#
+# [RUNTIME]
+#   apptainer exec mitoz.3.6.sif mitoz all --help
+#   No network access and no writes outside the output directory are needed
+#   for the taxonomy lookups.
+#
+# [CHANGELOG]
+#   2026-12-23 / 3.6: Created by KOBIC (policy 1.7). Built as root in Codespace
+#   (6.5 min, SIF 1.9 GB): %test passed, mitoz all --help works, and a taxonomy
+#   lookup with an empty home and no network uses the built-in database and
+#   leaves the home directory empty. Not yet built with fakeroot.
+# =============================================================================
+
+%labels
+    Maintainer       KOBIC Bio-Express
+    Component        mitoz
+    Version          3.6
+    BaseOS           RockyLinux9
+    CondaInstaller   Miniforge3-26.7.2-0
+    AnacondaRepoFree true
+    MitoZVersion     3.6
+    Source           https://github.com/linzhi2013/MitoZ
+    Description      "MitoZ 3.6 mitochondrial genome assembly and annotation (bioconda) with a built-in NCBI Taxonomy database"
+
+%environment
+    export PATH=/opt/bio/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+    # Keep host-side user Python and Perl packages out of this runtime.
+    export PYTHONNOUSERSITE=1
+    unset PYTHONPATH PERL5LIB PERLLIB
+    export MPLBACKEND=Agg
+
+%post
+    set -eu
+    # Fixed container PATH; ignore any inherited PATH that may point into a
+    # host-bound home directory.
+    export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    export LC_ALL=C.UTF-8
+
+    # Apptainer builds keep the admin "mount tmp = yes" setting, so %post sees
+    # the host /tmp and /var/tmp. Cover both with private tmpfs mounts in this
+    # container's mount namespace before any other command runs; the host
+    # directories are then unreachable. If mounting fails, the build stops.
+    mount -t tmpfs -o mode=1777,nosuid,nodev closha-tmp /tmp
+    mount -t tmpfs -o mode=1777,nosuid,nodev closha-vartmp /var/tmp
+    [ "$(stat -f -c %T /tmp)" = tmpfs ] || { echo "/tmp is not private" >&2; exit 1; }
+    [ "$(stat -f -c %T /var/tmp)" = tmpfs ] || { echo "/var/tmp is not private" >&2; exit 1; }
+    # With "mount dev = yes" the build may see the host's /dev and its shared
+    # /dev/shm. Cover /dev/shm with a private tmpfs as well, then confirm from
+    # the mount table that the newest /dev/shm mount is this one.
+    if [ -d /dev/shm ]; then
+        mount -t tmpfs -o mode=1777,nosuid,nodev closha-shm /dev/shm
+        awk '$5 == "/dev/shm" { s = $0 } END { exit !(s ~ / - tmpfs closha-shm /) }' /proc/self/mountinfo ||
+            { echo "/dev/shm is not private" >&2; exit 1; }
+    fi
+    # Record the mount table in the build log for review.
+    cat /proc/self/mountinfo
+
+    # Stop before any install step if the build container has a mount other
+    # than those Apptainer creates for builds: the rootfs, /tmp and /var/tmp
+    # (now covered above), private /etc/hosts and /etc/resolv.conf copies, and
+    # kernel pseudo-filesystems under /dev, /proc, and /sys, plus, in builds
+    # that run %post under the fakeroot command (no /etc/subuid entry), the
+    # read-only fakeroot helpers Apptainer places under /.singularity.d/libs
+    # (fakeroot, faked, libfakeroot.so, and getopt, which the fakeroot wrapper
+    # script calls; getopt was seen in the 2026-10-14 production build log).
+    # This rejects host paths added through APPTAINER_BINDPATH or
+    # APPTAINER_MOUNT, which the build passes into %post from the caller's
+    # environment.
+    awk '
+        { split($0, sep, " - "); split(sep[2], f, " "); mp = $5; opt = $6; fs = f[1]; src = $4 }
+        mp == "/" || mp == "/tmp" || mp == "/var/tmp" { next }
+        (mp == "/etc/hosts" || mp == "/etc/resolv.conf") &&
+            src ~ /\/bundle-temp-[0-9]+\/(hosts|resolv\.conf)$/ { next }
+        (mp == "/dev" || mp ~ /^\/dev\//) && fs ~ /^(devtmpfs|tmpfs|devpts|mqueue|hugetlbfs)$/ { next }
+        (mp == "/proc" || mp ~ /^\/proc\//) && fs ~ /^(proc|binfmt_misc|autofs)$/ { next }
+        (mp == "/sys" || mp ~ /^\/sys\//) &&
+            fs ~ /^(sysfs|cgroup|cgroup2|securityfs|selinuxfs|debugfs|tracefs|bpf|fusectl|configfs|pstore|efivarfs)$/ { next }
+        mp == "/.singularity.d/libs" && fs == "tmpfs" && opt ~ /^ro(,|$)/ { next }
+        mp ~ /^\/\.singularity\.d\/libs\/(fakeroot|faked|libfakeroot\.so|getopt)$/ && opt ~ /^ro(,|$)/ { next }
+        { print "Unexpected mount in build container: " mp " (" fs ")" > "/dev/stderr"; bad = 1 }
+        END { exit bad }
+    ' /proc/self/mountinfo || { echo "Build stopped: remove extra bind settings and rebuild" >&2; exit 1; }
+
+    fail() { echo "Build check failed: $*" >&2; exit 1; }
+
+    # Fixed container-private workspace from the approved profile.
+    # Plain mkdir (no -p) fails if a path already exists, including a symlink
+    # or a bind mount point, so the build stops instead of reusing it.
+    BUILD_ROOT=/__closha_build
+    WORK=/__closha_build/work
+    mkdir -m 0700 -- "$BUILD_ROOT"
+    mkdir -m 0700 -- "$WORK"
+    mkdir -p -- "$WORK/src" "$WORK/tmp" "$WORK/home" "$WORK/conda-pkgs" "$WORK/dnf-cache"
+
+    # The admin config may bind the host home, and /tmp may be host-backed.
+    # Redirect HOME, TMPDIR, and XDG directories into the workspace before any
+    # other command runs, so no tool reads or writes host user files or /tmp.
+    export HOME="$WORK/home"
+    export TMPDIR="$WORK/tmp"
+    export XDG_CACHE_HOME="$WORK/home/.cache"
+    export XDG_CONFIG_HOME="$WORK/home/.config"
+    export XDG_DATA_HOME="$WORK/home/.local/share"
+
+    # The pinned conda packages below are for linux-64 only.
+    [ "$(uname -m)" = x86_64 ] || fail "unsupported architecture"
+    grep -q '^Rocky Linux release 9\.' /etc/rocky-release || fail "base OS is not Rocky Linux 9"
+
+    # Miniforge, conda configuration and caches (from bx_cnvkit.1.0.def).
+    # Miniforge from the conda-forge project's GitHub release (never Miniconda
+    # or the Anaconda Distribution). SHA256 matches the published .sha256 file.
+    # It is installed into the workspace and removed with it after use.
+    curl --fail --location --retry 3 \
+        --connect-timeout 30 --max-time 600 \
+        --output "$WORK/src/Miniforge3-26.7.2-0-Linux-x86_64.sh" \
+        https://github.com/conda-forge/miniforge/releases/download/26.7.2-0/Miniforge3-26.7.2-0-Linux-x86_64.sh
+    printf '%s  %s\n' \
+        281b0ac7d550802efc81af633225a5e6116d29ae72f3ab4eae7168c3931a4c05 \
+        "$WORK/src/Miniforge3-26.7.2-0-Linux-x86_64.sh" | sha256sum --check -
+    bash "$WORK/src/Miniforge3-26.7.2-0-Linux-x86_64.sh" -b -p "$WORK/miniforge"
+
+    # conda configuration, package cache, and environments list stay in the
+    # workspace. Only conda-forge and bioconda are configured, defaults is
+    # empty, and every command still passes --override-channels.
+    export CONDARC="$WORK/condarc"
+    export CONDA_PKGS_DIRS="$WORK/conda-pkgs"
+    printf '%s\n' \
+        'channels:' \
+        '  - conda-forge' \
+        '  - bioconda' \
+        'default_channels: []' \
+        'channel_priority: strict' \
+        'auto_update_conda: false' \
+        'notify_outdated_conda: false' \
+        'report_errors: false' \
+        > "$CONDARC"
+    CONDA="$WORK/miniforge/bin/conda"
+
+    # MitoZ 3.6 from bioconda (noarch, Python < 3.9) with Python 3.8.
+    "$CONDA" create --yes --prefix /opt/bio \
+        --override-channels --channel conda-forge --channel bioconda \
+        --strict-channel-priority \
+        python=3.8 \
+        mitoz=3.6
+
+    # NCBI Taxonomy database for ete3, built in the workspace from the NCBI
+    # taxdump (MD5-checked) and stored in the image. ete3 writes its download
+    # and temporary files to the current directory, so it runs in the workspace.
+    ETE_DIR=/opt/bio/share/ete3
+    mkdir -p "$ETE_DIR" "$WORK/taxdump"
+    cd "$WORK/taxdump"
+    curl --fail --location --retry 3 --connect-timeout 30 --max-time 600 \
+        --output taxdump.tar.gz https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
+    curl --fail --location --retry 3 --connect-timeout 30 --max-time 120 \
+        --output taxdump.tar.gz.md5 https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz.md5
+    md5sum --check taxdump.tar.gz.md5
+    cp taxdump.tar.gz.md5 "$ETE_DIR/taxdump.md5"
+    /opt/bio/bin/python - "$ETE_DIR/taxa.sqlite" <<'PYETE'
+import sys
+from ete3 import NCBITaxa
+NCBITaxa(dbfile=sys.argv[1], taxdump_file="taxdump.tar.gz")
+PYETE
+    cd /
+    chmod -R a+rX "$ETE_DIR"
+
+    # Point ete3's default database path at the built-in file, so MitoZ's
+    # NCBITaxa() calls never read or write ~/.etetoolkit.
+    NQ=$(/opt/bio/bin/python -c 'import ete3.ncbi_taxonomy.ncbiquery as q; print(q.__file__)')
+    grep -q "^DEFAULT_TAXADB = os.path.join(os.environ.get('HOME', '/'), '.etetoolkit', 'taxa.sqlite')$" "$NQ" ||
+        fail "unexpected ete3 default database line"
+    sed -i "s|^DEFAULT_TAXADB = .*|DEFAULT_TAXADB = '$ETE_DIR/taxa.sqlite'|" "$NQ"
+    grep -qx "DEFAULT_TAXADB = '$ETE_DIR/taxa.sqlite'" "$NQ" || fail "ete3 default path not changed"
+    rm -rf "$(dirname "$NQ")/__pycache__"
+
+    # Record the exact package set with SHA256 values, then check that every
+    # package came from conda-forge or bioconda.
+    mkdir -p /opt/bio/share/mitoz-image
+    "$CONDA" list --prefix /opt/bio --explicit --sha256 > /opt/bio/share/mitoz-image/conda-explicit.txt
+    awk '
+        /^https?:/ && $0 !~ /^https:\/\/conda\.anaconda\.org\/(conda-forge|bioconda)\// { print "Package from a disallowed channel: " $0 > "/dev/stderr"; bad = 1 }
+        END { exit bad }
+    ' /opt/bio/share/mitoz-image/conda-explicit.txt || fail "package from a disallowed channel"
+    "$CONDA" list --prefix /opt/bio > /opt/bio/share/mitoz-image/conda-packages.txt
+    grep -E '^mitoz +3\.6 ' /opt/bio/share/mitoz-image/conda-packages.txt || fail "mitoz 3.6 not installed"
+    cp /etc/rocky-release /opt/bio/share/mitoz-image/base-os-release.txt
+
+    # Remove only the exact workspace created above; stop on any doubt.
+    # Each check is a separate command so that set -e cannot skip a failure.
+    [ "$WORK" = /__closha_build/work ] || fail "unexpected workspace path"
+    [ ! -L "$BUILD_ROOT" ] || fail "parent is a symlink"
+    [ ! -L "$WORK" ] || fail "workspace is a symlink"
+    [ -d "$WORK" ] || fail "workspace is missing"
+    [ "$(realpath -e -- "$WORK")" = "$WORK" ] || fail "canonical path changed"
+    [ "$(stat -c %d -- "$WORK")" = "$(stat -c %d -- /)" ] || fail "workspace is on another filesystem"
+    # Under the fakeroot command (production builds by an account without
+    # /etc/subuid entries), a stale fakeroot record can report a directory as
+    # a regular file. A production build showed this for miniforge/pkgs: rm
+    # and Python's shutil.rmtree both called unlink on it and stopped with
+    # "Is a directory". If rm fails, the rest is removed with the base
+    # image's Python, which decides by the kernel's answer instead of stat:
+    # it unlinks each entry and only on EISDIR opens it as a directory
+    # (O_NOFOLLOW, same filesystem as the workspace), empties it, and removes
+    # it with rmdir. Symbolic links are removed, never followed.
+    if ! rm -rf --one-file-system -- "$WORK"; then
+        echo "rm could not remove all of $WORK; retrying with python3" >&2
+        /usr/bin/env python3 - "$WORK" <<'PYCLEAN' || fail "python3 could not remove the workspace"
+import os, sys
+# Remove the workspace without trusting file types from stat: under the
+# fakeroot command a stale record can report a directory as a file. Each
+# entry is unlinked; only when the kernel answers EISDIR is it opened as a
+# directory (no symlink following, same device as the workspace), emptied,
+# and removed with rmdir.
+root = sys.argv[1]
+dir_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+root_fd = os.open(root, dir_flags)
+root_dev = os.fstat(root_fd).st_dev
+removed = [0, 0]
+
+def empty(dir_fd, where):
+    for name in os.listdir(dir_fd):
+        try:
+            os.unlink(name, dir_fd=dir_fd)
+            removed[0] += 1
+            continue
+        except FileNotFoundError:
+            continue
+        except IsADirectoryError:
+            pass
+        fd = os.open(name, dir_flags, dir_fd=dir_fd)
+        try:
+            if os.fstat(fd).st_dev != root_dev:
+                sys.exit("not removing a different filesystem: %s/%s" % (where, name))
+            empty(fd, where + "/" + name)
+        finally:
+            os.close(fd)
+        os.rmdir(name, dir_fd=dir_fd)
+        removed[1] += 1
+
+try:
+    empty(root_fd, root)
+finally:
+    os.close(root_fd)
+os.rmdir(root)
+print("python3 removed %d files and %d directories" % tuple(removed), file=sys.stderr)
+PYCLEAN
+    fi
+    [ ! -e "$WORK" ] || fail "workspace could not be removed"
+    rmdir -- "$BUILD_ROOT"
+
+%runscript
+    exec "$@"
+
+%test
+    set -eu
+    export PATH=/opt/bio/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    export LC_ALL=C.UTF-8
+    export PYTHONNOUSERSITE=1
+
+    # The build runs %test separately from %post, again with the host /tmp and
+    # /var/tmp bound (mount tmp = yes), and R and Python create temporary
+    # files there. When running as root (a root or fakeroot build), cover both,
+    # and /dev/shm when present, with private tmpfs mounts first; if mounting
+    # fails, the build stops.
+    # Unprivileged runtime checks cannot mount and skip this step.
+    if [ "$(id -u)" = 0 ]; then
+        mount -t tmpfs -o mode=1777,nosuid,nodev closha-tmp /tmp
+        mount -t tmpfs -o mode=1777,nosuid,nodev closha-vartmp /var/tmp
+        [ "$(stat -f -c %T /tmp)" = tmpfs ] || { echo "/tmp is not private" >&2; exit 1; }
+        [ "$(stat -f -c %T /var/tmp)" = tmpfs ] || { echo "/var/tmp is not private" >&2; exit 1; }
+        if [ -d /dev/shm ]; then
+            mount -t tmpfs -o mode=1777,nosuid,nodev closha-shm /dev/shm
+            awk '$5 == "/dev/shm" { s = $0 } END { exit !(s ~ / - tmpfs closha-shm /) }' /proc/self/mountinfo ||
+                { echo "/dev/shm is not private" >&2; exit 1; }
+        fi
+    fi
+
+    for cmd in mitoz mitoz-tools python spades.py megahit blastn hmmsearch cmsearch circos fastp samtools; do
+        [ "$(command -v "$cmd")" = "/opt/bio/bin/$cmd" ] || { echo "missing command: $cmd" >&2; exit 1; }
+    done
+    mitoz --help > /dev/null
+    mitoz all --help > /dev/null
+    mitoz-tools --help > /dev/null
+
+    # The taxonomy lookup must use the built-in database even with a home
+    # directory that does not exist, and must not create ~/.etetoolkit.
+    HOME=/nonexistent-home python - <<'PYTEST'
+import os
+from ete3 import NCBITaxa
+from ete3.ncbi_taxonomy import ncbiquery
+assert ncbiquery.DEFAULT_TAXADB == "/opt/bio/share/ete3/taxa.sqlite", ncbiquery.DEFAULT_TAXADB
+n = NCBITaxa()
+assert n.get_taxid_translator([9606])[9606] == "Homo sapiens"
+assert not os.path.exists("/nonexistent-home/.etetoolkit")
+print("ete3 taxonomy OK:", n.dbfile)
+PYTEST
+
+    awk '
+        /^https?:/ && $0 !~ /^https:\/\/conda\.anaconda\.org\/(conda-forge|bioconda)\// { print "Package from a disallowed channel: " $0 > "/dev/stderr"; bad = 1 }
+        END { exit bad }
+    ' /opt/bio/share/mitoz-image/conda-explicit.txt
+
+    if [ -e /__closha_build ]; then
+        echo 'Build workspace /__closha_build remains in the image' >&2
+        exit 1
+    fi
+    echo 'MitoZ 3.6: runtime checks passed.'
+
+%help
+    MitoZ 3.6 for CLOSHA 3.0: animal mitochondrial genome assembly, annotation
+    and visualization (bioconda mitoz 3.6, Python 3.8) on Rocky Linux 9, with a
+    built-in NCBI Taxonomy database in /opt/bio/share/ete3. No Anaconda Inc.
+    repository or Miniconda is used.
+        apptainer exec mitoz.3.6.sif mitoz all --help
